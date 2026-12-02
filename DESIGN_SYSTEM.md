@@ -11,17 +11,17 @@ Reference for the visual system used across the site. Built on Astro 5 + Tailwin
 | Name | Token / value | Usage |
 |---|---|---|
 | Brand magenta | `#EA2295` (`magenta-400` / `magenta-500`) | Primary accent — icons, links, highlights |
-| Button magenta | `#E90E8C` (hardcoded in `PrimaryCTA.astro`) | "Book a call" style buttons only |
+| Button magenta | `#EA2295` (hardcoded in `PrimaryCTA.astro`) | "Book a call" style buttons only |
 | Brand blue (primary) | `#2198F9` (`blue-primary`) | Logo accent, hero `+`/`{code}` highlight |
 | Brand blue (darkest) | `#1A468E` (`blue-darkest`) | CTA module icon, pricing-card icons background gradient, tab icons on hover context |
-| Button blue | `#2A4C9C` (hardcoded in `SecondaryCTA.astro`) | Outline "See my work" style buttons only |
+| Button blue | `#2A3A8F` (hardcoded in `SecondaryCTA.astro`) | Outline "See my work" style buttons only |
 | Logo gradient | `#2A3A8F` → `#2198F9` | Logo mark only |
 
 ### Text & heading colour
 
 | Name | Token | Usage |
 |---|---|---|
-| Heading grey | `text-gray-700` (`oklch(0.373 0.034 259.733)` / `#374151`) | **Standard colour for all section/page headings** (h1–h3) sitewide |
+| Heading grey | `text-gray-700` (`oklch(0.373 0.034 259.733)` / `#364153`) | **Standard colour for all section/page headings** (h1–h3) sitewide |
 | Body copy | `text-neutral-600` / `text-neutral-700` | Paragraph text |
 | Muted/meta | `text-neutral-500` | Dates, captions, secondary meta |
 
@@ -137,7 +137,7 @@ All custom inline icons use a single shared component: **`src/components/ui/icon
 ### Primary CTA (`PrimaryCTA.astro`)
 Solid magenta pill, white text, trailing arrow icon.
 ```
-bg-[#E90E8C] hover:bg-[#E90E8C]/90 text-neutral-50
+bg-[#EA2295] hover:bg-[#EA2295]/90 text-neutral-50
 rounded-lg px-4 py-3 text-sm font-bold
 ```
 Used for: "Book a call" (primary action, fixed label sitewide).
@@ -145,7 +145,7 @@ Used for: "Book a call" (primary action, fixed label sitewide).
 ### Secondary CTA (`SecondaryCTA.astro`)
 Outline button, transparent background, blue border/text.
 ```
-border-2 border-[#2A4C9C] text-[#2A4C9C] bg-transparent
+border-2 border-[#2A3A8F] text-[#2A3A8F] bg-transparent
 rounded-lg px-4 py-3 text-sm font-medium
 ```
 Used for: "See my work" / "Get in touch" (secondary action).

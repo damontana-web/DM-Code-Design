@@ -8,14 +8,14 @@
 
 export const brand = {
   magenta: "#EA2295", // magenta-400 / magenta-500 — primary accent (icons, links, highlights)
-  magentaButton: "#E90E8C", // PrimaryCTA ("Book a call") background only
+  magentaButton: "#EA2295", // PrimaryCTA ("Book a call") background only
   bluePrimary: "#2198F9", // logo accent, hero highlight
   blueDarkest: "#1A468E", // CTA module icon, pricing-card icon bg
-  blueButton: "#2A4C9C", // SecondaryCTA ("See my work") border/text only
+  blueButton: "#2A3A8F", // SecondaryCTA ("See my work") border/text only
 } as const;
 
 export const text = {
-  heading: "var(--color-gray-700)", // #374151 — standard colour for all h1-h3 sitewide
+  heading: "var(--color-gray-700)", // #364153 (Slate) — standard colour for all h1-h3 sitewide
   body: "var(--color-neutral-600)",
   bodyDark: "var(--color-neutral-700)",
   muted: "var(--color-neutral-500)", // dates, captions, secondary meta

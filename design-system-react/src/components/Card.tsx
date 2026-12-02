@@ -187,7 +187,7 @@ function InsightCard(props: InsightCardProps) {
           {props.title}
         </h3>
         <p className="mt-3 text-neutral-600 dark:text-neutral-400">{props.description}</p>
-        <p className="mt-5 inline-flex items-center gap-x-1 font-medium text-[#C71D7F] decoration-2 group-hover:underline dark:text-magenta-300">
+        <p className="mt-5 inline-flex items-center gap-x-1 font-medium text-[#2A3A8F] decoration-2 group-hover:underline dark:text-magenta-300">
           {props.readMoreLabel ?? "Read more"}
           <ArrowRightStaticIcon />
         </p>
@@ -209,7 +209,7 @@ function RelatedCard(props: RelatedCardProps) {
           draggable={false}
           className="aspect-video w-full rounded-xl object-cover"
         />
-        <h3 className="mt-2 text-balance text-lg font-medium text-neutral-800 group-hover:text-[#C71D7F] dark:text-neutral-300 dark:group-hover:text-neutral-50">
+        <h3 className="mt-2 text-balance text-lg font-medium text-neutral-800 group-hover:text-[#2A3A8F] dark:text-neutral-300 dark:group-hover:text-neutral-50">
           {props.title}
         </h3>
       </div>
@@ -234,7 +234,7 @@ function BlogFeaturedCard(props: BlogFeaturedCardProps) {
         <h2 className="text-balance text-xl tracking-tight text-gray-700 md:text-2xl lg:text-3xl lg:leading-tight xl:text-4xl xl:leading-tight">
           <a
             href={props.href}
-            className="outline-hidden ring-zinc-500 transition duration-300 hover:text-[#C71D7F] focus-visible:ring-3 dark:text-neutral-300 dark:ring-zinc-200 dark:hover:text-neutral-50 dark:focus:outline-hidden"
+            className="outline-hidden ring-zinc-500 transition duration-300 hover:text-[#2A3A8F] focus-visible:ring-3 dark:text-neutral-300 dark:ring-zinc-200 dark:hover:text-neutral-50 dark:focus:outline-hidden"
           >
             {props.title}
           </a>

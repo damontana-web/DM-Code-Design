@@ -1,8 +1,9 @@
 ---
 import { getImage } from "astro:assets";
 import { OG, SEO, SITE } from "@data/constants";
-import faviconSvgSrc from "@images/icon.svg";
-import faviconSrc from "@images/icon.png";
+import favicon32 from "@images/favicon-32.png";
+import favicon16 from "@images/favicon-16.png";
+import appleTouchIconSrc from "@images/apple-touch-icon-180.png";
 
 // Default properties for the Meta component. These values are used if props are not provided.
 // 'meta' sets a default description meta tag to describe the page content.
@@ -60,14 +61,9 @@ const alternateLanguageLinks: string = Object.entries(languages)
   })
   .join("\n");
 
-// Generate and optimize the favicon images
-const faviconSvg = await getImage({
-  src: faviconSvgSrc,
-  format: "svg",
-});
-
+// Favicon images from the brand profile kit (Hub/Brand/_Assets/Profile kit/Studio)
 const appleTouchIcon = await getImage({
-  src: faviconSrc,
+  src: appleTouchIconSrc,
   width: APPLE_TOUCH_ICON_SIZE,
   height: APPLE_TOUCH_ICON_SIZE,
   format: "png",
@@ -121,9 +117,9 @@ const appleTouchIcon = await getImage({
 
 <!-- Links for favicons -->
 <link href="/favicon.ico" rel="icon" sizes="any" type="image/x-icon" />
-<link href={faviconSvg.src} rel="icon" type="image/svg+xml" sizes="any" />
+<link href={favicon32.src} rel="icon" type="image/png" sizes="32x32" />
+<link href={favicon16.src} rel="icon" type="image/png" sizes="16x16" />
 <meta name="mobile-web-app-capable" content="yes" />
 <link href={appleTouchIcon.src} rel="apple-touch-icon" />
-<link href={appleTouchIcon.src} rel="shortcut icon" />
 <!-- Set theme color -->
 <meta name="theme-color" content="#2A3A8F" />

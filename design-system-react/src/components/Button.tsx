@@ -21,9 +21,9 @@ const base =
 
 const variantClasses: Record<ButtonVariant, string> = {
   primary:
-    "text-neutral-50 bg-[#E90E8C] hover:bg-[#E90E8C]/90 active:bg-[#E90E8C]/90 dark:ring-zinc-200 dark:focus:outline-hidden",
+    "text-neutral-50 bg-[#EA2295] hover:bg-[#EA2295]/90 active:bg-[#EA2295]/90 dark:ring-zinc-200 dark:focus:outline-hidden",
   secondary:
-    "font-medium border-2 border-[#2A4C9C] bg-transparent text-[#2A4C9C] shadow-xs hover:bg-[#2A4C9C]/10 active:bg-[#2A4C9C]/20 dark:border-[#2A4C9C] dark:text-[#5B7FD4] dark:ring-zinc-200 dark:hover:bg-[#2A4C9C]/20 dark:focus:outline-hidden",
+    "font-medium border-2 border-[#2A3A8F] bg-transparent text-[#2A3A8F] shadow-xs hover:bg-[#2A3A8F]/10 active:bg-[#2A3A8F]/20 dark:border-[#2A3A8F] dark:text-[#2198F9] dark:ring-zinc-200 dark:hover:bg-[#2A3A8F]/20 dark:focus:outline-hidden",
 };
 
 /** Trailing arrow — verbatim from icons.ts's "arrowRight" registry entry. */

@@ -1,7 +1,7 @@
 import type { APIRoute, ImageMetadata } from "astro";
 import { getImage } from "astro:assets";
-import icon from "@images/icon.png";
-import maskableIcon from "@images/icon-maskable.png";
+import icon from "@images/favicon-512.png";
+import maskableIcon from "@images/favicon-maskable-512.png";
 
 interface Favicon {
   purpose: "any" | "maskable" | "monochrome";
@@ -50,8 +50,8 @@ export const GET: APIRoute = async () => {
     display: "minimal-ui",
     id: "/",
     start_url: "/",
-    theme_color: "#FFEDD5",
-    background_color: "#262626",
+    theme_color: "#2A3A8F",
+    background_color: "#EFEFEF",
   };
 
   return new Response(JSON.stringify(manifest));

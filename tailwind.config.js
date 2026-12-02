@@ -19,9 +19,9 @@ export default {
       },
       colors: {
         brand: {
-          400: '#4BA5F5',  // Lighter shade
-          500: '#1B91F2',  // Primary brand color
-          600: '#2A3A8F',  // Darker shade for hover states
+          400: '#2198F9',  // Bright blue (brand palette)
+          500: '#2198F9',  // Bright blue (brand palette)
+          600: '#2A3A8F',  // STUDIO navy — hover (brand palette)
         },
         magenta: {
           200: '#f8b8d9',  // Light shade
@@ -34,9 +34,9 @@ export default {
           primary: '#2198F9',  // Brand Blue
         },
         'blue-primary': '#2198F9',  // For pill highlights
-        navy: { 500: '#1e3a8a' },
+        navy: { 500: '#2A3A8F' },
         orange: {
-          400: '#D81B60',  // Updated to magenta
+          400: '#EA2295',  // Magenta (brand palette)
         },
       },
     },
