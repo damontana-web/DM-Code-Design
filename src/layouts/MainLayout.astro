@@ -3,6 +3,7 @@
 import Meta from "@components/Meta.astro";
 import Navbar from "@components/sections/navbar&footer/Navbar.astro";
 import FooterSection from "@components/sections/navbar&footer/FooterSection.astro";
+import GTM from "@components/GTM.astro";
 import { SITE } from "@data/constants";
 import "@styles/global.css";
 
@@ -24,13 +25,7 @@ We set the language of the page to English and add classes for scrollbar and scr
 -->
 <html lang={lang} class="scrollbar-hide lenis lenis-smooth scroll-pt-16">
   <head>
-    <!-- Google Tag Manager -->
-    <script is:inline>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-    })(window,document,'script','dataLayer','GTM-W9N2NBXJ');</script>
-    <!-- End Google Tag Manager -->
+    <GTM id="GTM-PJB4Z97T" />
     <!-- Adding metadata to the HTML document -->
     <Meta meta={meta} structuredData={structuredData} />
     <!-- Define the title of the page -->
@@ -42,10 +37,6 @@ We set the language of the page to English and add classes for scrollbar and scr
   <body
     class="bg-[#EFEFEF] selection:bg-blue-400 selection:text-neutral-700 dark:bg-neutral-800"
   >
-    <!-- Google Tag Manager (noscript) -->
-    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W9N2NBXJ"
-    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-    <!-- End Google Tag Manager (noscript) -->
     <!-- Add the background gradient div -->
     <div class="absolute top-0 z-[-2] h-screen w-screen bg-[#EFEFEF] bg-[radial-gradient(100%_50%_at_50%_0%,rgba(33,152,249,0.45)_0,rgba(33,152,249,0)_50%,rgba(33,152,249,0)_100%)] dark:bg-neutral-800 dark:bg-[radial-gradient(100%_50%_at_50%_0%,#1A468E_0,rgba(26,70,142,0)_50%,rgba(26,70,142,0)_100%)]"></div>
     
