@@ -22,9 +22,6 @@ process:
   - title: "Social"
     body: "TODO: square feed ads and a 9:16 story ad for the hip arthritis factsheet."
 gallery:
-  - src: "@/images/work/healthscope-orthopaedics-01-email.png"
-    alt: "Knee arthritis factsheet email: opening detail and full email"
-    caption: "Newsletter: knee arthritis factsheet email."
   - src: "@/images/work/healthscope-orthopaedics-02-feed.png"
     alt: "Square feed ad: Signs you should see an orthopaedic surgeon"
     caption: "Social feed: when to see an orthopaedic surgeon (1:1)."
