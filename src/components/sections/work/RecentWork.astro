@@ -1,10 +1,9 @@
 ---
 // A row of recent project cards, pulled straight from the Products collection.
-import CardSmall from "@components/ui/cards/CardSmall.astro";
+import ProjectCard from "@components/ui/cards/ProjectCard.astro";
 import HeadingIcon from "@components/ui/icons/HeadingIcon.astro";
 import SecondaryCTA from "@components/ui/buttons/SecondaryCTA.astro";
-import { getCollection } from "astro:content";
-import type { CollectionEntry } from "astro:content";
+import { getProjects } from "@/utils/projects";
 
 const { title, subTitle, viewAllUrl } = Astro.props;
 
@@ -14,16 +13,10 @@ interface Props {
   viewAllUrl?: string;
 }
 
-const projects: CollectionEntry<"products">[] = (
-  await getCollection("products", ({ id }) => id.startsWith("en/"))
-)
-  .sort(
-    (a: CollectionEntry<"products">, b: CollectionEntry<"products">) =>
-      a.data.main.id - b.data.main.id,
-  )
-  .slice(0, 3);
+const projects = (await getProjects()).slice(0, 2);
 ---
 
+{projects.length > 0 && (
 <section
   class="mx-auto max-w-[85rem] px-4 py-30 sm:px-6 lg:px-8 2xl:max-w-full"
 >
@@ -53,8 +46,8 @@ const projects: CollectionEntry<"products">[] = (
     }
   </div>
 
-  <div class="grid grid-cols-1 gap-4 sm:grid-cols-3 md:gap-6 xl:gap-8">
-    {projects.map((project) => <CardSmall product={project} />)}
+  <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 xl:gap-8">
+    {projects.map((project) => <ProjectCard project={project} />)}
   </div>
 
   {
@@ -65,3 +58,4 @@ const projects: CollectionEntry<"products">[] = (
     )
   }
 </section>
+)}

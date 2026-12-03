@@ -1,262 +1,211 @@
 ---
-// Import section components
+// Case study page: Hero → Snapshot → Problem → Process → Build → Gallery → Outcome → Next project.
 import MainLayout from "@/layouts/MainLayout.astro";
-import ProductTabBtn from "@components/ui/buttons/ProductTabBtn.astro";
 import PrimaryCTA from "@components/ui/buttons/PrimaryCTA.astro";
+import SecondaryCTA from "@components/ui/buttons/SecondaryCTA.astro";
+import ProjectCard from "@components/ui/cards/ProjectCard.astro";
 import { Image } from "astro:assets";
-import { getCollection } from "astro:content";
 import { SITE } from "@data/constants";
-import dashboardImage from "@/images/dashboard-image.avif";
-import blueprintsImage from "@/images/blueprints-image.avif";
-import blueprintTwoImage from "@/images/blueprint-2.avif";
-import personWorkingImage from "@/images/person-working.avif";
-
-// This gets the static paths for all the unique products
+import { getProjects, projectSlug, type Project } from "@/utils/projects";
 
 export async function getStaticPaths() {
-  const productEntries = await getCollection("products", ({ id }) =>
-    id.startsWith("en/")
-  );
-  return productEntries.map((product) => {
-    const idWithoutLang = product.id.replace(/^en\//, ""); // Remove the "en/" prefix
-    return {
-      params: { id: idWithoutLang },
-      props: { product },
-    };
-  });
+  const projects = await getProjects();
+  return projects.map((project, i) => ({
+    params: { id: projectSlug(project) },
+    props: {
+      project,
+      next: projects.length > 1 ? projects[(i + 1) % projects.length] : undefined,
+    },
+  }));
 }
 
-const { product } = Astro.props;
+interface Props {
+  project: Project;
+  next?: Project;
+}
 
-const pageTitle: string = `${product.data.title} | ${SITE.title}`;
+const { project, next } = Astro.props;
+const d = project.data;
+const pageTitle = `${d.title} | Work | ${SITE.title}`;
+
+const snapshot = [
+  { label: "Industry", value: d.industry },
+  { label: "Services", value: d.services.join(", ") },
+  { label: "Role", value: d.role },
+  { label: "Platform", value: d.platform },
+  { label: "Timeline", value: d.timeline },
+].filter((s) => s.value);
+
+const label =
+  "mb-3 text-sm font-bold uppercase tracking-wider text-[#EA2295]";
+const h2 = "text-balance text-2xl text-gray-700 md:text-4xl md:leading-tight";
 ---
 
-<MainLayout title={pageTitle}>
-  <section
-    class="mx-auto flex max-w-[85rem] flex-col px-4 py-10 sm:px-6 lg:px-8 lg:py-14 2xl:max-w-full"
-  >
-    <div class="mx-auto mt-10 max-w-3xl text-center">
-      <h1
-        class="mb-4 text-balance text-[42px] font-light tracking-tight text-gray-700"
-      >
-        {product.data.title}
-      </h1>
-      <p class="mb-8 mt-1 text-pretty text-neutral-600 dark:text-neutral-400">
-        {product.data.description}
+<MainLayout title={pageTitle} meta={d.summary}>
+  <article class="mx-auto max-w-[85rem] px-4 py-10 sm:px-6 lg:px-8 lg:py-14 2xl:max-w-full">
+    <!-- 1. Hero -->
+    <header class="mt-10 max-w-4xl">
+      <p class={label}>
+        Case study{d.year && ` \u00B7 ${d.year}`}{d.draft && " \u00B7 Draft (dev only)"}
       </p>
-    </div>
-    <!--Project image gallery: 2 columns, 2 rows-->
-    <div class="grid grid-cols-2 gap-4">
-      <Image
-        src={dashboardImage}
-        class="aspect-4/3 w-full rounded-lg object-cover"
-        alt={product.data.main.imgAlt}
-        format={"avif"}
-        loading={"eager"}
-      />
-      <Image
-        src={blueprintsImage}
-        class="aspect-4/3 w-full rounded-lg object-cover"
-        alt={product.data.main.imgAlt}
-        format={"avif"}
-      />
-      <Image
-        src={blueprintTwoImage}
-        class="aspect-4/3 w-full rounded-lg object-cover"
-        alt={product.data.main.imgAlt}
-        format={"avif"}
-      />
-      <Image
-        src={personWorkingImage}
-        class="aspect-4/3 w-full rounded-lg object-cover"
-        alt={product.data.main.imgAlt}
-        format={"avif"}
-      />
-    </div>
-  </section>
+      <h1 class="text-balance text-3xl tracking-tight text-gray-700 md:text-5xl md:leading-tight">
+        {d.title}
+      </h1>
+      <p class="mt-4 max-w-3xl text-pretty text-lg text-neutral-600">{d.summary}</p>
+    </header>
 
-  <div class="mx-auto max-w-[85rem] px-4 pt-10 sm:px-6 lg:px-8 lg:pt-14">
-    <nav
-      class="mx-auto grid max-w-6xl gap-y-px sm:flex sm:gap-x-4 sm:gap-y-0"
-      aria-label="Tabs"
-      role="tablist"
-    >
+    <div class="mt-10 overflow-hidden rounded-2xl bg-[#EFEFEF]">
+      <Image
+        src={d.heroImage}
+        alt={d.heroImageAlt}
+        widths={[800, 1200, 1600, 2400]}
+        sizes="(min-width: 1360px) 1360px, 100vw"
+        class="h-auto w-full"
+        format="avif"
+        loading="eager"
+      />
+    </div>
+
+    <!-- 2. Snapshot -->
+    <dl class="mt-10 grid grid-cols-2 gap-6 border-y border-neutral-200 py-6 md:grid-cols-5">
       {
-        product.data.tabs.map((tab, index) => (
-          <ProductTabBtn
-            title={tab.title}
-            id={tab.id}
-            dataTab={tab.dataTab}
-            first={index === 0}
-          />
+        snapshot.map((s) => (
+          <div>
+            <dt class="text-sm text-neutral-500">{s.label}</dt>
+            <dd class="mt-1 font-medium text-gray-700">{s.value}</dd>
+          </div>
         ))
       }
-    </nav>
+    </dl>
 
-    <div class="mt-12 md:mt-16">
-      <div id="tabs-with-card-1" role="tabpanel">
-        <div class="mx-auto max-w-[85rem] px-4 pb-10 sm:px-6 lg:px-8 lg:pb-14">
-          <div class="grid gap-12 md:grid-cols-2">
-            <div class="lg:w-3/4">
-              <h3 class="text-neutral-700 dark:text-neutral-300">
-                {product.data.longDescription.title}
-              </h3>
-              <p
-                class="mt-3 text-pretty text-neutral-600 dark:text-neutral-400"
+    <div class="mx-auto mt-16 max-w-3xl space-y-16 md:mt-24 md:space-y-24">
+      <!-- 3. Problem -->
+      <section>
+        <p class={label}>The problem</p>
+        <p class="text-pretty text-xl leading-relaxed text-gray-700 md:text-2xl">{d.problem}</p>
+      </section>
+
+      <!-- 4. Process -->
+      {
+        d.process.length > 0 && (
+          <section>
+            <p class={label}>Process</p>
+            <h2 class={h2}>Designed in Figma, approved, then built</h2>
+            <ol class="mt-8 space-y-6">
+              {d.process.map((step, i) => (
+                <li class="flex gap-5">
+                  <span class="flex size-10 shrink-0 items-center justify-center rounded-full bg-[#2A3A8F] font-bold text-white">
+                    {i + 1}
+                  </span>
+                  <div>
+                    <h3 class="text-xl text-gray-700">{step.title}</h3>
+                    <p class="mt-1 text-pretty text-neutral-600">{step.body}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </section>
+        )
+      }
+
+      <!-- 5. Build -->
+      {
+        d.build && (
+          <section>
+            <p class={label}>The build</p>
+            <p class="text-pretty text-lg text-neutral-600">{d.build}</p>
+          </section>
+        )
+      }
+    </div>
+
+    <!-- 6. Gallery -->
+    {
+      d.gallery.length > 0 && (
+        <section class="mx-auto mt-16 grid max-w-5xl gap-10 md:mt-24">
+          {d.gallery.map((g) => (
+            <figure>
+              <div
+                class:list={[
+                  "overflow-hidden rounded-2xl bg-[#EFEFEF] ring-1 ring-neutral-200",
+                  g.tall && "max-h-[80vh] overflow-y-auto",
+                ]}
+                tabindex={g.tall ? 0 : undefined}
+                aria-label={g.tall ? `${g.alt} (scrollable)` : undefined}
               >
-                {product.data.longDescription.subTitle}
-              </p>
-              <p
-                class="mt-3 text-pretty text-neutral-600 dark:text-neutral-400"
-              >
-                {product.data.main.content}
-              </p>
-              <p class="mt-5">
-                <PrimaryCTA
-                  title={product.data.longDescription.btnTitle}
-                  url={product.data.longDescription.btnURL}
+                <Image
+                  src={g.src}
+                  alt={g.alt}
+                  widths={[600, 1000, 1400]}
+                  sizes="(min-width: 768px) 900px, 100vw"
+                  class="h-auto w-full"
+                  format="avif"
                 />
-              </p>
-            </div>
-
-            <div class="max-w-md">
-              <h3 class="text-xl font-normal text-gray-700">
-                Project details
-              </h3>
-              <div class="mt-4 divide-y divide-neutral-300 dark:divide-neutral-700">
-                {
-                  [
-                    ...product.data.specificationsLeft,
-                    ...(product.data.specificationsRight ?? []),
-                  ].map((spec) => (
-                    <div class="flex items-center justify-between py-3 first:pt-0">
-                      <span class="text-sm text-neutral-500 dark:text-neutral-400">
-                        {spec.title}
-                      </span>
-                      <span class="text-sm font-medium text-gray-700 dark:text-neutral-300">
-                        {spec.subTitle}
-                      </span>
-                    </div>
-                  ))
-                }
               </div>
-            </div>
+              {g.caption && (
+                <figcaption class="mt-3 text-sm text-neutral-500">
+                  {g.caption}
+                </figcaption>
+              )}
+            </figure>
+          ))}
+        </section>
+      )
+    }
+
+    <!-- 7. Outcome -->
+    {
+      (d.outcomes.length > 0 || d.quote) && (
+        <section class="mx-auto mt-16 max-w-5xl md:mt-24">
+          <p class={label}>Outcome</p>
+          {d.outcomes.length > 0 && (
+            <dl class="grid gap-6 sm:grid-cols-3">
+              {d.outcomes.map((o) => (
+                <div class="rounded-2xl bg-[#EFEFEF] p-6">
+                  <dt class="order-2 mt-2 text-sm text-neutral-600">{o.label}</dt>
+                  <dd class="font-['Bricolage_Grotesque'] text-3xl text-[#2A3A8F] md:text-4xl">
+                    {o.value}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          )}
+          {d.quote && (
+            <blockquote class="mt-10 border-l-4 border-[#EA2295] pl-6">
+              <p class="text-pretty text-2xl leading-snug text-gray-700 md:text-3xl">
+                &ldquo;{d.quote.text}&rdquo;
+              </p>
+              <footer class="mt-4 text-sm text-neutral-500">
+                {d.quote.author}
+                {d.quote.role && `, ${d.quote.role}`}
+              </footer>
+            </blockquote>
+          )}
+        </section>
+      )
+    }
+
+    <!-- 8. CTA + next project -->
+    <section class="mt-16 flex flex-col items-start gap-4 rounded-2xl bg-[#EFEFEF] p-8 md:mt-24 md:flex-row md:items-center md:justify-between md:p-12">
+      <div>
+        <h2 class={h2}>Want something like this?</h2>
+        <p class="mt-2 text-neutral-600">Tell me what you're after and I'll tell you how I'd approach it.</p>
+      </div>
+      <div class="flex flex-wrap gap-3">
+        <PrimaryCTA title="Book a call" url="/contact" />
+        {d.liveUrl && <SecondaryCTA title="Visit live site" url={d.liveUrl} />}
+      </div>
+    </section>
+
+    {
+      next && (
+        <section class="mt-16 md:mt-24">
+          <p class={label}>Next project</p>
+          <div class="grid gap-6 sm:grid-cols-2">
+            <ProjectCard project={next} />
           </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div id="tabs-with-card-3" class="hidden" role="tabpanel">
-    <div class="mx-auto mb-20 flex w-full md:mb-28 2xl:w-4/5">
-      <div
-        class="relative left-12 top-12 z-10 overflow-hidden rounded-xl shadow-lg md:left-12 md:top-16 md:-ml-12 lg:ml-0"
-      >
-        {
-          product.data.blueprints.first && (
-            <Image
-              src={product.data.blueprints.first}
-              class="h-full w-full object-cover object-center"
-              alt="Blueprint Illustration"
-              format={"avif"}
-            />
-          )
-        }
-      </div>
-
-      <div class="relative right-12 overflow-hidden rounded-xl shadow-xl">
-        {
-          product.data.blueprints.second && (
-            <Image
-              src={product.data.blueprints.second}
-              class="h-full w-full object-cover object-center"
-              alt="Blueprint Illustration"
-              format={"avif"}
-            />
-          )
-        }
-      </div>
-    </div>
-  </div>
+        </section>
+      )
+    }
+  </article>
 </MainLayout>
-
-<script>
-  document.addEventListener("DOMContentLoaded", function () {
-    function setButtonInactive(btn: any, activeButton: any) {
-      if (btn !== activeButton) {
-        btn.classList.remove(
-          "active",
-          "bg-neutral-100",
-          "hover:border-transparent",
-          "dark:bg-white/[.05]"
-        );
-
-        const tabId = btn.getAttribute("data-target");
-        if (tabId) {
-          const contentElement = document.querySelector(tabId);
-          if (contentElement) {
-            contentElement.classList.add("hidden");
-          }
-        }
-
-        changeHeadingStyle(
-          btn,
-          ["text-neutral-800", "dark:text-neutral-200"],
-          ["text-magenta-500", "dark:text-magenta-400"]
-        );
-      }
-    }
-
-    function activateButton(button: any) {
-      button.classList.add(
-        "active",
-        "bg-neutral-100",
-        ",hover:border-transparent",
-        "dark:bg-white/[.05]"
-      );
-
-      const tabId = button.getAttribute("data-target");
-      if (tabId) {
-        const contentElementToShow = document.querySelector(tabId);
-        if (contentElementToShow) {
-          contentElementToShow.classList.remove("hidden");
-        }
-      }
-
-      changeHeadingStyle(
-        button,
-        ["text-magenta-500", "dark:text-magenta-400"],
-        ["text-neutral-800", "dark:text-neutral-200"]
-      );
-    }
-
-    function changeHeadingStyle(
-      button: any,
-      addClasses: any,
-      removeClasses: any
-    ) {
-      let heading = button.querySelector("span");
-      if (heading) {
-        heading.classList.remove(...removeClasses);
-        heading.classList.add(...addClasses);
-      }
-    }
-
-    const tabButtons = document.querySelectorAll("[data-target]");
-
-    if (tabButtons.length > 0) {
-      changeHeadingStyle(
-        tabButtons[0],
-        ["text-magenta-500", "dark:text-magenta-400"],
-        []
-      );
-    }
-
-    tabButtons.forEach((button) => {
-      button.addEventListener("click", () => {
-        tabButtons.forEach((btn) => setButtonInactive(btn, button));
-        activateButton(button);
-      });
-    });
-  });
-</script>

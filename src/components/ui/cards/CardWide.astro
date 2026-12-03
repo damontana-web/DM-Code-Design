@@ -1,40 +1,15 @@
 ---
-// Import necessary modules and utilities
-import { Image } from "astro:assets";
-import Icon from "@components/ui/icons/Icon.astro";
-import type { CollectionEntry } from "astro:content";
-
-const { product, productLocale = "" } = Astro.props;
+// Deprecated ScrewFast card, kept as a thin wrapper so old imports still work.
+// Use ProjectCard.astro directly; safe to delete once nothing imports this.
+import ProjectCard from "./ProjectCard.astro";
+import type { Project } from "@/utils/projects";
 
 interface Props {
-  product: CollectionEntry<"products">;
+  product: Project;
   productLocale?: string;
 }
 
-// Define classes to be used with the Image component
-const imageClass =
-  "absolute inset-0 h-full w-full object-cover object-center opacity-60 transition duration-500 group-hover:scale-110";
+const { product } = Astro.props;
 ---
 
-<!-- The anchor tag is the main container for the product card. When clicked, this leads to the details of the product. -->
-<a
-  href={productLocale && productLocale !== "en"
-    ? `/${productLocale}/portfolio/${product.id.replace(/^fr\//, "")}/`
-    : `/portfolio/${product.id.replace(/^en\//, "")}/`}
-  data-astro-prefetch
-  class="group relative flex h-48 items-end overflow-hidden rounded-lg bg-[#171717] shadow-xl outline-hidden ring-1 ring-zinc-500 transition duration-500 focus-visible:ring-3 dark:ring-zinc-200 dark:focus:outline-hidden md:col-span-2 md:h-80"
->
-  <!-- The product's main image -->
-  <Image
-    src={product.data.main.imgCard}
-    alt={product.data.main.imgAlt}
-    draggable={"false"}
-    class={imageClass}
-    format={"avif"}
-  />
-  <!-- This container includes product's subtitle and an SVG icon-->
-  <span
-    class="relative mb-3 ml-4 inline-block text-[clamp(1.1875rem,4vw,1.6875rem)] font-medium text-neutral-50 transition duration-500 group-hover:text-neutral-50/[.8] md:ml-5"
-    >{product.data.description} <Icon name="openInNew" /></span
-  >
-</a>
+<ProjectCard project={product} />

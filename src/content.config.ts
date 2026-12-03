@@ -4,6 +4,10 @@ import { z, defineCollection } from "astro:content";
 import { docsSchema } from "@astrojs/starlight/schema";
 import { glob } from "astro/loaders";
 
+// Portfolio projects ("products" is the ScrewFast collection name; rename later).
+// Files starting with "_" are ignored by the loader (old template entries are kept that way).
+const service = z.enum(["Web design", "Branding", "Development"]);
+
 const productsCollection = defineCollection({
   loader: glob({
     pattern: "**/[^_]*.{md,mdx}",
@@ -11,60 +15,47 @@ const productsCollection = defineCollection({
   }),
   schema: ({ image }) =>
     z.object({
-      title: z.string(),
-      description: z.string(),
-      main: z.object({
-        id: z.number(),
-        content: z.string(),
-        imgCard: image(),
-        imgMain: image(),
-        imgAlt: z.string(),
-      }),
-      tabs: z.array(
-        z.object({
-          id: z.string(),
-          dataTab: z.string(),
-          title: z.string(),
-        }),
-      ),
-      longDescription: z.object({
-        title: z.string(),
-        subTitle: z.string(),
-        btnTitle: z.string(),
-        btnURL: z.string(),
-      }),
-      descriptionList: z.array(
-        z.object({
-          title: z.string(),
-          subTitle: z.string(),
-        }),
-      ),
-      specificationsLeft: z.array(
-        z.object({
-          title: z.string(),
-          subTitle: z.string(),
-        }),
-      ),
-      specificationsRight: z
+      title: z.string(), // client or project name
+      summary: z.string(), // one-line outcome, shown on cards and the hero
+      order: z.number(), // sort order on /portfolio (1 = first)
+      draft: z.boolean().default(false), // drafts show in `astro dev` only
+      featured: z.boolean().default(false), // full-width flagship card
+      year: z.string().optional(),
+      industry: z.string(),
+      services: z.array(service).min(1),
+      role: z.string(), // e.g. "Solo: design + build" or "Team: UI lead"
+      platform: z.string().optional(),
+      timeline: z.string().optional(),
+      liveUrl: z.string().url().optional(),
+      cardImage: image(),
+      cardImageAlt: z.string(),
+      heroImage: image(),
+      heroImageAlt: z.string(),
+      problem: z.string(),
+      process: z
+        .array(z.object({ title: z.string(), body: z.string() }))
+        .default([]),
+      build: z.string().optional(),
+      gallery: z
         .array(
           z.object({
-            title: z.string(),
-            subTitle: z.string(),
+            src: image(),
+            alt: z.string(),
+            caption: z.string().optional(),
+            tall: z.boolean().default(false), // long page screenshot, shown in a scrolling frame
           }),
         )
+        .default([]),
+      outcomes: z
+        .array(z.object({ value: z.string(), label: z.string() }))
+        .default([]),
+      quote: z
+        .object({
+          text: z.string(),
+          author: z.string(),
+          role: z.string().optional(),
+        })
         .optional(),
-      tableData: z
-        .array(
-          z.object({
-            feature: z.array(z.string()),
-            description: z.array(z.array(z.string())),
-          }),
-        )
-        .optional(),
-      blueprints: z.object({
-        first: image().optional(),
-        second: image().optional(),
-      }),
     }),
 });
 

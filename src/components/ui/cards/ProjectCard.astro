@@ -1,0 +1,86 @@
+---
+// Portfolio card: full-colour image on a light surface, details below.
+// `featured` renders the full-width flagship version.
+import { Image } from "astro:assets";
+import Icon from "@components/ui/icons/Icon.astro";
+import { projectSlug, type Project } from "@/utils/projects";
+
+interface Props {
+  project: Project;
+  featured?: boolean;
+}
+
+const { project, featured = false } = Astro.props;
+const { data } = project;
+---
+
+<a
+  href={`/portfolio/${projectSlug(project)}/`}
+  data-astro-prefetch
+  data-services={data.services.join("|")}
+  class:list={[
+    "project-card group flex flex-col overflow-hidden rounded-2xl bg-white ring-1 ring-neutral-200 outline-hidden transition duration-300 hover:-translate-y-1 hover:shadow-xl focus-visible:ring-3 focus-visible:ring-[#2198F9]",
+    featured && "sm:col-span-2 lg:flex-row",
+  ]}
+>
+  <div
+    class:list={[
+      "relative overflow-hidden bg-[#EFEFEF]",
+      featured ? "aspect-video lg:w-3/5 lg:shrink-0" : "aspect-4/3",
+    ]}
+  >
+    <Image
+      src={featured ? data.heroImage : data.cardImage}
+      alt={featured ? data.heroImageAlt : data.cardImageAlt}
+      draggable="false"
+      widths={featured ? [800, 1200, 1600] : [600, 900, 1200]}
+      sizes={featured
+        ? "(min-width: 1024px) 60vw, 100vw"
+        : "(min-width: 640px) 50vw, 100vw"}
+      class="h-full w-full object-cover object-center transition duration-500 group-hover:scale-[1.03]"
+      format="avif"
+    />
+    {
+      data.draft && (
+        <span class="absolute left-3 top-3 rounded-md bg-[#EA2295] px-2 py-1 text-xs font-bold text-white">
+          Draft (dev only)
+        </span>
+      )
+    }
+  </div>
+
+  <div
+    class:list={[
+      "flex flex-1 flex-col gap-3 p-5 md:p-6",
+      featured && "lg:justify-center lg:p-10",
+    ]}
+  >
+    <div class="flex flex-wrap items-center gap-2 text-xs font-medium">
+      {
+        data.services.map((s) => (
+          <span class="rounded-full bg-[#EFEFEF] px-2.5 py-1 text-gray-700">
+            {s}
+          </span>
+        ))
+      }
+      <span class="rounded-full border border-[#2A3A8F]/30 px-2.5 py-1 text-[#2A3A8F]">
+        {data.role}
+      </span>
+    </div>
+    <h3
+      class:list={[
+        "text-balance text-gray-700",
+        featured ? "text-2xl md:text-4xl md:leading-tight" : "text-xl md:text-2xl",
+      ]}
+    >
+      {data.title}
+    </h3>
+    <p class="text-pretty text-neutral-600">{data.summary}</p>
+    <p class="text-sm text-neutral-500">
+      {data.industry}{data.year && ` \u00B7 ${data.year}`}
+    </p>
+    <span class="mt-auto inline-flex items-center gap-1 pt-2 text-sm font-bold text-[#2A3A8F] group-hover:text-[#EA2295]">
+      Read case study <Icon name="arrowRight" />
+    </span>
+  </div>
+</a>

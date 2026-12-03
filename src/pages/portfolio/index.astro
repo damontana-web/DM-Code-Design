@@ -1,25 +1,20 @@
 ---
 // Importing necessary components
 import MainLayout from "@/layouts/MainLayout.astro";
-import CardSmall from "@components/ui/cards/CardSmall.astro";
-import CardWide from "@components/ui/cards/CardWide.astro";
+import ProjectCard from "@components/ui/cards/ProjectCard.astro";
+import PrimaryCTA from "@components/ui/buttons/PrimaryCTA.astro";
 import FeaturesStatsAlt from "@components/sections/features/FeaturesStatsAlt.astro";
 import HeroSectionAlt from "@components/sections/landing/HeroSectionAlt.astro";
 import HeadingIcon from "@components/ui/icons/HeadingIcon.astro";
 
-// Importing necessary functions from Astro
-import { getCollection } from "astro:content";
-import type { CollectionEntry } from "astro:content";
 import { SITE } from "@data/constants";
+import { getProjects } from "@/utils/projects";
 
-// Fetching all the product related content and sorting it by main.id
-const product: CollectionEntry<"products">[] = (
-  await getCollection("products", ({ id }) => {
-    return id.startsWith("en/");
-  })
-).sort(
-  (a: CollectionEntry<"products">, b: CollectionEntry<"products">) =>
-    a.data.main.id - b.data.main.id,
+const projects = await getProjects();
+const featured = projects.find((p) => p.data.featured) ?? projects[0];
+const rest = projects.filter((p) => p !== featured);
+const filters = ["All", "Web design", "Branding", "Development"].filter(
+  (f) => f === "All" || projects.some((p) => p.data.services.includes(f as any)),
 );
 
 // Define variables for page content
@@ -54,9 +49,9 @@ const pageDescription: string =
   <div
     class="mx-auto max-w-[85rem] px-4 py-10 sm:px-6 lg:px-8 lg:py-14 2xl:max-w-full"
   >
-    <div class="mx-auto mt-10 max-w-3xl text-center">
+    <div class="mt-10 max-w-3xl">
       <h1
-        class="mb-4 flex items-center justify-center gap-2 text-balance text-[42px] font-light tracking-tight text-gray-700"
+        class="mb-4 flex items-center gap-2 text-balance text-2xl tracking-tight text-gray-700 md:text-4xl md:leading-tight"
       >
         <HeadingIcon
           d="M2 8h2v12H2zm18 0h2v12h-2zM4 6h16v2H4zm0 14h16v2H4zM8 4h2v2H8zm2-2h4v2h-4zm4 2h2v2h-2z"
@@ -64,28 +59,54 @@ const pageDescription: string =
           flexAlign
         />{title}
       </h1>
-      {
-        subTitle && (
-          <p class="mb-8 mt-1 text-pretty text-neutral-600 dark:text-neutral-400">
-            {subTitle}
-          </p>
-        )
-      }
+      <p class="mb-8 mt-1 text-pretty text-neutral-600 dark:text-neutral-400">
+        {subTitle}
+      </p>
     </div>
-    <!--Displaying products in alternating styles. Alternative product gets different card styling.-->
-    <!--Maps through all product entries and displays them with either CardSmall or CardWide based on their position.-->
-    <section class="grid grid-cols-1 gap-4 sm:grid-cols-3 md:gap-6 xl:gap-8">
-      {
-        product.map((product, index) => {
-          const position = index % 4;
-          if (position === 0 || position === 3) {
-            return <CardSmall product={product} />;
-          } else {
-            return <CardWide product={product} />;
-          }
-        })
-      }
-    </section>
+
+    {
+      projects.length === 0 ? (
+        <div class="rounded-2xl bg-[#EFEFEF] p-8 md:p-12">
+          <h2 class="text-2xl text-gray-700 md:text-3xl">
+            Case studies are being written up
+          </h2>
+          <p class="mt-2 max-w-2xl text-pretty text-neutral-600">
+            Book a call and I'll walk you through recent websites, rebrands and
+            builds, and how I'd approach yours.
+          </p>
+          <p class="mt-6">
+            <PrimaryCTA title="Book a call" url="/contact" />
+          </p>
+        </div>
+      ) : (
+        <>
+          {filters.length > 2 && (
+            <div
+              class="mb-8 flex flex-wrap gap-2"
+              role="group"
+              aria-label="Filter projects by service"
+            >
+              {filters.map((f, i) => (
+                <button
+                  type="button"
+                  data-filter={f}
+                  aria-pressed={i === 0 ? "true" : "false"}
+                  class="filter-chip rounded-full border border-neutral-300 px-4 py-2 text-sm font-medium text-gray-700 transition hover:border-[#2A3A8F] aria-pressed:border-[#2A3A8F] aria-pressed:bg-[#2A3A8F] aria-pressed:text-white"
+                >
+                  {f}
+                </button>
+              ))}
+            </div>
+          )}
+          <section class="grid grid-cols-1 gap-6 sm:grid-cols-2 xl:gap-8">
+            {featured && <ProjectCard project={featured} featured />}
+            {rest.map((project) => (
+              <ProjectCard project={project} />
+            ))}
+          </section>
+        </>
+      )
+    }
   </div>
   <!--How these projects get built-->
   <FeaturesStatsAlt
@@ -105,3 +126,22 @@ const pageDescription: string =
     url="/contact"
   />
 </MainLayout>
+
+<script>
+  function initFilters() {
+    const chips = document.querySelectorAll<HTMLButtonElement>(".filter-chip");
+    const cards = document.querySelectorAll<HTMLElement>(".project-card");
+    chips.forEach((chip) => {
+      chip.addEventListener("click", () => {
+        const f = chip.dataset.filter ?? "All";
+        chips.forEach((c) => c.setAttribute("aria-pressed", String(c === chip)));
+        cards.forEach((card) => {
+          const services = (card.dataset.services ?? "").split("|");
+          card.hidden = f !== "All" && !services.includes(f);
+        });
+      });
+    });
+  }
+  initFilters();
+  document.addEventListener("astro:after-swap", initFilters);
+</script>
