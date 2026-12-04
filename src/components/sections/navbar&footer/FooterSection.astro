@@ -20,7 +20,7 @@ interface FooterSection {
 const strings = enStrings;
 
 const tagline: string =
-  "Websites for businesses across Australia, from local clinics to government agencies. Designed and built in Melbourne.";
+  "Websites for businesses across Australia, from local clinics to government agencies.";
 const contactEmail: string = "hello@damontana.com.au";
 ---
 
@@ -79,7 +79,7 @@ const contactEmail: string = "hello@damontana.com.au";
       class="mt-9 grid gap-y-2 sm:mt-12 sm:flex sm:items-center sm:justify-between sm:gap-y-0"
     >
       <p class="text-sm text-white/80">
-        © <span id="current-year"></span> David Montana · Melbourne, Australia
+        © <span id="current-year">{new Date().getFullYear()}</span> DaMontana Design + Code · ABN 84 299 148 457
       </p>
 
       <!-- Social Brands -->
@@ -115,10 +115,10 @@ const contactEmail: string = "hello@damontana.com.au";
 </footer>
 
 <!-- Copyright Bar -->
-<div class="w-full bg-[#364153] py-4">
+<div class="w-full bg-black py-4">
   <div class="mx-auto max-w-[85rem] px-4 sm:px-6 lg:px-8">
-    <p class="text-center text-sm text-white/60">
-      All rights reserved. Built with precision and care.
+    <p class="text-center text-sm text-white/70">
+      Designed and built in Melbourne.
     </p>
   </div>
 </div>
