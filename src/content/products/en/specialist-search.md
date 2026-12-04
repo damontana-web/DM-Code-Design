@@ -1,28 +1,36 @@
 ---
-# DRAFT: shows in `npm run dev` only. Fill every "TODO" line, then set draft: false.
 title: "Specialist Search"
-summary: "TODO: one-line outcome, e.g. A specialist directory that helps patients find and contact the right doctor across Healthscope's hospital network."
-order: 3
-draft: true
-year: "TODO"
+summary: "One headless directory for specialists across 42 hospitals. Patients can find a doctor near them, and a doctor's details change once instead of on 40+ sites."
+order: 4
+draft: false
 industry: "Healthcare (Healthscope)"
-services: ["Web design", "Development"] # TODO: confirm
-role: "TODO: e.g. Solo: design + build"
-platform: "TODO"
+services: ["Web design", "Development"]
+role: "Design + build"
+platform: "Squidex (headless CMS)"
 cardImage: "@/images/work/specialist-search-card.png"
 cardImageAlt: "Healthscope Specialist Search directory on desktop, laptop, tablet and phone"
 heroImage: "@/images/work/specialist-search-hero.png"
 heroImageAlt: "Healthscope Specialist Search: search page, specialist listing and profile across devices"
-problem: "TODO: 2–3 sentences on the brief."
+problem: "We had 42 hospitals, each with its own specialists under a Doctors tab. Every new doctor, departure, or change of location, phone or website meant editing 40-plus sites by hand. One doctor might work at three nearby hospitals, which meant one person across three locations. It was quite messy."
 process:
-  - title: "Search first"
-    body: "TODO: keyword search plus advanced filters by state, specialty and hospital."
-  - title: "Specialist listings"
-    body: "TODO: listing cards with specialty, locations, phone and fax, and a View profile action."
-  - title: "Profiles"
-    body: "TODO: contact details, consulting address, bio, expertise and a downloadable PDF."
+  - title: "A hub for the doctors"
+    body: "You see a GP and need a specialist. What you need is a quick, good search, close to you. That's how Specialist Search came to life."
+  - title: "Search any way you like"
+    body: "Find a specialist by postcode, location, specialty, hospital or the doctor's last name, then open their profile for contact details and consulting addresses."
+  - title: "Built headless"
+    body: "Squidex keeps the specialist information reachable from outside the page, so apps and detail screens can use the same doctors the website does."
+build: "We built on Squidex, a headless CMS, so the specialist data could feed integrations with apps, detail screens and anything else that needed it. The page still had to be quick for the person searching: it loads fast, and you can find a specialist near you."
 gallery:
   - src: "@/images/work/specialist-search-mobile.png"
     alt: "Specialist Search mobile screens: search, hospital specialists and specialist profile"
     caption: "Mobile details: search, hospital specialists, specialist profile."
+outcomes:
+  - value: "42"
+    label: "Hospitals served by one directory"
+  - value: "1,000s"
+    label: "Searches every month"
+  - value: "1 edit"
+    label: "Updates a doctor across the whole site"
 ---
+
+Doctors have told us their inquiries increased by a lot. Plenty of doctors still work at more than one location. When their details change, you change it once and it replicates across the whole site. The old way was editing 40-plus websites for the same change.

@@ -32,6 +32,7 @@ const productsCollection = defineCollection({
       heroImage: image(),
       heroImageAlt: z.string(),
       problem: z.string(),
+      processTitle: z.string().default("How it came together"),
       process: z
         .array(z.object({ title: z.string(), body: z.string() }))
         .default([]),

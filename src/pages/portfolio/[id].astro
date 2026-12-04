@@ -5,6 +5,7 @@ import PrimaryCTA from "@components/ui/buttons/PrimaryCTA.astro";
 import SecondaryCTA from "@components/ui/buttons/SecondaryCTA.astro";
 import ProjectCard from "@components/ui/cards/ProjectCard.astro";
 import { Image } from "astro:assets";
+import { render } from "astro:content";
 import { SITE } from "@data/constants";
 import { getProjects, projectSlug, type Project } from "@/utils/projects";
 
@@ -26,6 +27,8 @@ interface Props {
 
 const { project, next } = Astro.props;
 const d = project.data;
+const { Content } = await render(project);
+const hasReflection = Boolean(project.body?.trim());
 const pageTitle = `${d.title} | Work | ${SITE.title}`;
 
 const snapshot = [
@@ -90,7 +93,7 @@ const h2 = "text-balance text-2xl text-gray-700 md:text-4xl md:leading-tight";
         d.process.length > 0 && (
           <section>
             <p class={label}>Process</p>
-            <h2 class={h2}>Designed in Figma, approved, then built</h2>
+            <h2 class={h2}>{d.processTitle}</h2>
             <ol class="mt-8 space-y-6">
               {d.process.map((step, i) => (
                 <li class="flex gap-5">
@@ -181,6 +184,18 @@ const h2 = "text-balance text-2xl text-gray-700 md:text-4xl md:leading-tight";
               </footer>
             </blockquote>
           )}
+        </section>
+      )
+    }
+
+    <!-- Reflection (markdown body of the project file) -->
+    {
+      hasReflection && (
+        <section class="mx-auto mt-16 max-w-3xl md:mt-24">
+          <p class={label}>Looking back</p>
+          <div class="space-y-4 text-pretty text-lg leading-relaxed text-neutral-600 [&_strong]:text-gray-700">
+            <Content />
+          </div>
         </section>
       )
     }
