@@ -1,0 +1,105 @@
+---
+import MainLayout from "@/layouts/MainLayout.astro";
+
+const pageTitle: string = "Privacy Policy | DaMontana Design + Code";
+const pageDescription: string =
+  "How DaMontana Design + Code collects and uses personal information, including analytics and advertising tools.";
+const contactEmail = "hello@damontana.com.au";
+---
+
+<MainLayout title={pageTitle} meta={pageDescription}>
+  <!-- TODO (D): approve this wording before deploying. Whether the Privacy Act binds a small sole trader depends on your circumstances; get legal advice if unsure. -->
+  <article
+    class="prose prose-neutral dark:prose-invert mx-auto max-w-3xl px-4 py-16 sm:px-6 lg:py-24 [&_a]:underline [&_h2]:mt-10 [&_h2]:mb-3 [&_h2]:text-xl [&_h2]:font-bold [&_li]:my-1 [&_p]:my-3 [&_ul]:list-disc [&_ul]:pl-6 text-neutral-700 dark:text-neutral-300"
+  >
+    <h1 class="text-3xl font-bold text-neutral-800 dark:text-neutral-200 md:text-4xl">
+      Privacy Policy
+    </h1>
+    <p>
+      This website is operated by <strong>DaMontana Design + Code</strong>
+      (ABN 84 299 148 457), a sole trader based in Melbourne, Victoria,
+      Australia.
+    </p>
+
+    <h2>Information I collect</h2>
+    <p>
+      If you contact me, I collect the details you choose to send, such as your
+      name, email address, phone number and information about your business or
+      project. I use this only to reply to you, to quote, and to deliver and
+      manage any work we agree on.
+    </p>
+
+    <h2>Cookies, analytics and advertising</h2>
+    <p>This website uses the following tools:</p>
+    <ul>
+      <li>
+        <strong>Google Tag Manager</strong> (Google LLC) loads the other tools
+        listed here. It does not collect personal information itself.
+      </li>
+      <li>
+        <strong>Google Analytics</strong> (Google LLC) measures how visitors use
+        the site: pages viewed, time on page, approximate location (city level),
+        device and browser type, and how you arrived. It uses cookies and similar
+        identifiers. I use this to understand which pages are useful and to
+        improve the site.
+      </li>
+      <li>
+        <strong>Meta Pixel</strong> (Meta Platforms, Inc.) records visits and
+        actions such as sending an enquiry, so I can measure and show ads on
+        Facebook and Instagram to people who have visited this site. It uses
+        cookies and may link your visit to your Meta account if you are logged
+        in.
+      </li>
+    </ul>
+    <p>
+      <strong>Marketing tools only run with your consent.</strong> When you
+      first visit, a banner asks you to <strong>Accept</strong> or
+      <strong>Reject</strong>. If you reject, the Meta Pixel and any other
+      marketing tags are not loaded. You can change your choice at any time:
+      <a href="#privacy-settings" data-consent-open>open privacy settings</a>
+      (also linked in the footer of every page).
+    </p>
+    <p>You can also opt out by:</p>
+    <ul>
+      <li>
+        installing the <a href="https://tools.google.com/dlpage/gaoptout"
+          >Google Analytics opt-out browser add-on</a
+        >;
+      </li>
+      <li>
+        adjusting your <a href="https://www.facebook.com/adpreferences"
+          >Meta ad preferences</a
+        >;
+      </li>
+      <li>blocking or deleting cookies in your browser settings.</li>
+    </ul>
+    <p>
+      Information collected by Google and Meta may be stored and processed
+      outside Australia, including in the United States, under their own
+      privacy policies: <a href="https://policies.google.com/privacy">Google</a>
+      and <a href="https://www.facebook.com/privacy/policy">Meta</a>.
+    </p>
+
+    <h2>How information is stored</h2>
+    <p>
+      Enquiries arrive in my email inbox. The website host may keep standard
+      server logs needed to run the site. I take reasonable steps to protect
+      personal information and keep it only as long as needed for business,
+      accounting or legal purposes.
+    </p>
+
+    <h2>Your rights</h2>
+    <p>
+      You can ask to access, correct or delete personal information you have
+      given me by emailing <a href={`mailto:${contactEmail}`}>{contactEmail}</a>.
+      If you have a privacy concern I have not resolved, you can contact the
+      Office of the Australian Information Commissioner (OAIC).
+    </p>
+
+    <h2>Changes to this policy</h2>
+    <p>
+      I may update this policy from time to time. Changes are published on this
+      page.
+    </p>
+  </article>
+</MainLayout>
