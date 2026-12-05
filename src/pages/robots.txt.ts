@@ -1,23 +1,13 @@
 // https://docs.astro.build/en/guides/integrations-guide/sitemap/#usage
 import type { APIRoute } from "astro";
 
+// All crawlers allowed, including Bingbot and OAI-SearchBot (ChatGPT search).
+// GPTBot (OpenAI model training) is blocked at D's request (5 Dec 2026).
 const robotsTxt = `
-User-agent: Googlebot
-Disallow:
-Allow: /
-Crawl-delay: 10
-
-User-agent: Yandex
-Disallow:
-Allow: /
-Crawl-delay: 2
-
-User-agent: archive.org_bot
-Disallow:
-Allow: /
-Crawl-delay: 2
-
 User-agent: *
+Allow: /
+
+User-agent: GPTBot
 Disallow: /
 
 Sitemap: ${new URL("sitemap-index.xml", import.meta.env.SITE).href}
