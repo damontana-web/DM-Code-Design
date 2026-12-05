@@ -1,10 +1,11 @@
 ---
-const { label, id, name, placeholder = label } = Astro.props;
+const { label, id, name, required = false, placeholder = label } = Astro.props;
 
 interface Props {
   label: string;
   name: string;
   id: string;
+  required?: boolean;
   placeholder?: string;
 }
 ---
@@ -12,6 +13,7 @@ interface Props {
 <div>
   <label for={id} class="sr-only">{label}</label>
   <textarea
+    required={required}
     id={id}
     name={name}
     rows="4"

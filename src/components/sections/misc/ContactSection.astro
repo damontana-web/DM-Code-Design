@@ -15,6 +15,10 @@ const subTitle: string =
 const formTitle: string = "Tell me a bit about it";
 const formSubTitle: string = "I reply within 1–2 business days.";
 const contactEmail: string = "hello@damontana.com.au";
+// Web3Forms, the same form service and access key as the Photo site.
+// Swap in a Studio-only key here if you want Studio enquiries in a separate inbox.
+const formAction: string = "https://api.web3forms.com/submit";
+const web3formsKey: string = "7fd68499-ef83-400b-b81c-94358c3b1aea";
 ---
 
 <!-- Contact Us -->
@@ -44,20 +48,29 @@ const contactEmail: string = "hello@damontana.com.au";
         </h2>
         <!-- Form for user input with various input fields.-->
         <!-- Each field utilizes a different input component for the specific type of input (text, email, phone, and textarea)-->
-        <form>
+        <!-- Sent through Web3Forms (same service as the Photo site). The access
+             key is public by design: Web3Forms keys only deliver to the inbox
+             they were created for. -->
+        <form id="dm-enquiry-form" action={formAction} method="POST">
+          <input type="hidden" name="access_key" value={web3formsKey} />
+          <input type="hidden" name="subject" value="Web project enquiry from damontana.com.au" />
+          <input type="hidden" name="from_name" value="damontana.com.au" />
+          <input type="checkbox" name="botcheck" class="hidden" style="display:none" tabindex="-1" autocomplete="off" />
           <div class="grid gap-4">
             <TextInput
               id="hs-firstname-contacts"
               label="First Name"
-              name="hs-firstname-contacts"
+              name="name"
+              required
             />
-            <EmailContactInput id="hs-email-contacts" />
-            <PhoneInput id="hs-phone-number" label="Phone (optional)" />
+            <EmailContactInput id="hs-email-contacts" name="email" required />
+            <PhoneInput id="hs-phone-number" label="Phone (optional)" name="phone" />
             <TextAreaInput
               id="hs-about-contacts"
               label="Message"
-              name="hs-about-contacts"
+              name="message"
               placeholder="What does your business do, and what do you need? Rough is fine."
+              required
             />
           </div>
 
@@ -69,8 +82,44 @@ const contactEmail: string = "hello@damontana.com.au";
             <p class="text-sm text-neutral-600 dark:text-neutral-400">
               {formSubTitle}
             </p>
+            <p id="dm-enquiry-status" class="mt-2 text-sm font-semibold text-neutral-700 dark:text-neutral-300" role="status" aria-live="polite"></p>
           </div>
         </form>
+        <script is:inline define:vars={{ contactEmail }}>
+          /* Submit by fetch so we know the result. Push enquiry_success to
+             dataLayer only when Web3Forms confirms success. Without JS the
+             form still posts normally. */
+          (function () {
+            var form = document.getElementById("dm-enquiry-form");
+            if (!form || !window.fetch || !window.FormData) return;
+            var status = document.getElementById("dm-enquiry-status");
+            var button = form.querySelector('button[type="submit"]');
+            var failMsg = "Sorry, that didn't send. Please email " + contactEmail + ".";
+            form.addEventListener("submit", function (e) {
+              e.preventDefault();
+              button.disabled = true;
+              status.textContent = "Sending…";
+              fetch(form.action, {
+                method: "POST",
+                headers: { Accept: "application/json" },
+                body: new FormData(form)
+              })
+                .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, data: d }; }); })
+                .then(function (res) {
+                  if (res.ok && res.data && res.data.success) {
+                    window.dataLayer = window.dataLayer || [];
+                    window.dataLayer.push({ event: "enquiry_success" });
+                    form.reset();
+                    status.textContent = "Thanks, your message has been sent.";
+                  } else {
+                    status.textContent = failMsg;
+                  }
+                })
+                .catch(function () { status.textContent = failMsg; })
+                .then(function () { button.disabled = false; });
+            });
+          })();
+        </script>
       </div>
 
       <!--ContactIconBlocks cover the other ways to get in touch: email, FAQ, location, and agency enquiries.-->
