@@ -14,7 +14,12 @@ export default defineConfig({
   },
   prefetch: true,
   integrations: [
-    sitemap(),
+    sitemap({
+      // Leftover ScrewFast template pages (Starlight docs and placeholder
+      // insights) stay out of the sitemap until they are removed.
+      filter: (page) =>
+        !/^https:\/\/damontana\.com\.au\/(insights|advanced|construction|guides|tools|welcome-to-docs)(\/|$)/.test(page),
+    }),
     starlight({
       title: "ScrewFast Docs",
       sidebar: [

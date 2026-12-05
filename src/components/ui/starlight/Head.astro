@@ -5,6 +5,8 @@ import VtbotStarlight from 'astro-vtbot/components/starlight/Base.astro';
 
 <VtbotStarlight {...Astro.props} viewTransitionsFallback="animate">
   <StarlightHead {...Astro.props}><slot /></StarlightHead>
+  <!-- Leftover template docs: keep out of search until removed. -->
+  <meta name="robots" content="noindex" />
   <script>
     import "@scripts/lenisSmoothScroll.js";
   </script>
