@@ -16,14 +16,38 @@ import pricing from "@data/pricing.json";
 import conversationImage from "@images/home-conversation.jpg";
 import designBuildImage from "@images/home-design-build.jpg";
 import launchImage from "@images/home-launch.jpg";
+import { SEO, SITE } from "@data/constants";
 
-const pageTitle: string =
-  "DaMontana Design + Code | Web Designer & Developer, Melbourne";
+const pageTitle: string = "Web Design and Development Melbourne | DaMontana";
 const pageDescription: string =
   "Melbourne web designer and developer for small businesses. Design + code by one person, start to finish — no handovers, no agencies.";
+
+// Home page structured data: the default WebPage plus the business itself.
+// TODO (D): confirm the public email and the Instagram URL before deploying.
+const { "@context": _ctx, ...webPage } = SEO.structuredData;
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    webPage,
+    {
+      "@type": "ProfessionalService",
+      name: "DaMontana Design + Code",
+      url: "https://damontana.com.au/",
+      email: "hello@damontana.com.au",
+      areaServed: "Australia",
+      founder: { "@type": "Person", name: SITE.author },
+      sameAs: [
+        "https://www.instagram.com/damontana.studio/",
+        "https://www.linkedin.com/in/damontana/",
+        "https://www.behance.net/damontana",
+        "https://github.com/damontana-web",
+      ],
+    },
+  ],
+};
 ---
 
-<MainLayout title={pageTitle} meta={pageDescription}>
+<MainLayout title={pageTitle} meta={pageDescription} structuredData={structuredData}>
   <AnnouncementBanner
     btnId="dismiss-button"
     title="I am currently available for new projects"
