@@ -11,6 +11,8 @@ const {
   btnExists,
   btnTitle,
   btnURL,
+  moreTitle,
+  moreURL,
   linkStyle,
   img,
   imgAlt,
@@ -25,6 +27,8 @@ interface Props {
   btnExists?: boolean;
   btnTitle?: string;
   btnURL?: string;
+  moreTitle?: string;
+  moreURL?: string;
   linkStyle?: boolean;
   img: any;
   imgAlt: any;
@@ -90,6 +94,15 @@ interface Props {
           <PrimaryCTA title={btnTitle} url={btnURL} />
         )
       ) : null
+    }
+    {
+      moreURL && (
+        <p class="mt-4">
+          <a class="font-medium text-[#2A3A8F] underline underline-offset-2" href={moreURL}>
+            {moreTitle}
+          </a>
+        </p>
+      )
     }
   </div>
 </section>

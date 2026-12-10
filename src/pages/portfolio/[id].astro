@@ -39,6 +39,12 @@ const snapshot = [
   { label: "Timeline", value: d.timeline },
 ].filter((s) => s.value);
 
+const serviceHref: Record<string, string> = {
+  "Web design": "/services/web-design/",
+  Development: "/services/website-development/",
+  Branding: "/services/branding/",
+};
+
 const label =
   "mb-3 text-sm font-bold uppercase tracking-wider text-[#EA2295]";
 const h2 = "text-balance text-2xl text-gray-700 md:text-4xl md:leading-tight";
@@ -75,7 +81,24 @@ const h2 = "text-balance text-2xl text-gray-700 md:text-4xl md:leading-tight";
         snapshot.map((s) => (
           <div>
             <dt class="text-sm text-neutral-500">{s.label}</dt>
-            <dd class="mt-1 font-medium text-gray-700">{s.value}</dd>
+            <dd class="mt-1 font-medium text-gray-700">
+              {
+                s.label === "Services" ? (
+                  d.services.map((name, i) => (
+                    <span>
+                      {i > 0 && ", "}
+                      {serviceHref[name] ? (
+                        <a class="underline underline-offset-2" href={serviceHref[name]}>{name}</a>
+                      ) : (
+                        name
+                      )}
+                    </span>
+                  ))
+                ) : (
+                  s.value
+                )
+              }
+            </dd>
           </div>
         ))
       }

@@ -10,6 +10,8 @@ const {
   btnExists,
   btnTitle,
   btnURL,
+  moreTitle,
+  moreURL,
   single,
   imgOne,
   imgOneAlt,
@@ -24,6 +26,8 @@ interface Props {
   btnExists?: boolean;
   btnTitle?: string;
   btnURL?: string;
+  moreTitle?: string;
+  moreURL?: string;
   single?: boolean;
   imgOne?: any;
   imgOneAlt?: any;
@@ -51,6 +55,15 @@ interface Props {
     </p>
     <!-- Conditional rendering of the Primary Call-To-Action button if 'btnExists' is true -->
     {btnExists ? <PrimaryCTA title={btnTitle} url={btnURL} /> : null}
+    {
+      moreURL && (
+        <p class="mt-4">
+          <a class="font-medium text-[#2A3A8F] underline underline-offset-2" href={moreURL}>
+            {moreTitle}
+          </a>
+        </p>
+      )
+    }
   </div>
   <!-- Conditionally render one or two images based on 'single' property -->
   {

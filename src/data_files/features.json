@@ -3,13 +3,16 @@
     "heading": "Design + Build",
     "content": "Your website designed and coded by the same person. I start in Figma so you can see exactly what you're getting before I write a single line of code. Then I build it on WordPress or a modern lightweight setup, whichever suits how you'll actually use it.",
     "svg": "groups",
-    "icon": "M5 4h4v2H5zm14 0h-4v2h4zM5 20h4v-2H5zm14 0h-4v-2h4zM3 6h2v5H3zm18 0h-2v5h2zM3 18h2v-5H3zm18 0h-2v-5h2zM1 11h2v2H1zm10 0h2v2h-2zm-4 0h2v2H7zm8 0h2v2h-2zm8 0h-2v2h2z"
+    "icon": "M5 4h4v2H5zm14 0h-4v2h4zM5 20h4v-2H5zm14 0h-4v-2h4zM3 6h2v5H3zm18 0h-2v5h2zM3 18h2v-5H3zm18 0h-2v-5h2zM1 11h2v2H1zm10 0h2v2h-2zm-4 0h2v2H7zm8 0h2v2h-2zm8 0h-2v2h2z",
+    "href": "/services/web-design/",
+    "links": [{ "label": "Website development", "href": "/services/website-development/" }]
   },
   {
     "heading": "Branding That Carries Across",
     "content": "A logo, a colour palette, and a look that works everywhere. Your website, your socials, your signage, and your ad banners.",
     "svg": "verified",
-    "icon": ["M7 2h10v2H7zM5 4h2v10H5zm12-2h2v12h-2z", "M13 2h2v6h-2zM9 2h2v4H9zm-4 8h14v2H5zm2 4h10v2H7zm2 2h2v4H9zm4 0h2v4h-2zm-4 4h6v2H9z"]
+    "icon": ["M7 2h10v2H7zM5 4h2v10H5zm12-2h2v12h-2z", "M13 2h2v6h-2zM9 2h2v4H9zm-4 8h14v2H5zm2 4h10v2H7zm2 2h2v4H9zm4 0h2v4h-2zm-4 4h6v2H9z"],
+    "href": "/services/branding/"
   },
   {
     "heading": "Quick Visuals When You Need Them",
@@ -21,6 +24,7 @@
     "heading": "Fixing and Improving Existing Sites",
     "content": "Not everything needs a rebuild. Whether your WordPress site has gotten slow or the design is looking a bit tired, I'll tell you honestly what it needs and improve it without starting from scratch.",
     "svg": "frame",
-    "icon": "M16 17h4v2h-4v4h-2v-2h-2v-2h-2v-2h2v-2h2v-2h2v4Zm-8 2H4v-2h4v2Zm-4-2H2v-3h2v3Zm18 0h-2v-3h2v3ZM6 14H4v-2h2v2Zm4 0H8v-2H6v-2H4V8h6v6Zm10 0h-2v-2h2v2Zm-1-4h-6V8h2V6h2V4h2v6Zm-9-4H8V3h2v3Zm5 0h-2V3h2v3Zm-2-3h-3V1h3v2Z"
+    "icon": "M16 17h4v2h-4v4h-2v-2h-2v-2h-2v-2h2v-2h2v-2h2v4Zm-8 2H4v-2h4v2Zm-4-2H2v-3h2v3Zm18 0h-2v-3h2v3ZM6 14H4v-2h2v2Zm4 0H8v-2H6v-2H4V8h6v6Zm10 0h-2v-2h2v2Zm-1-4h-6V8h2V6h2V4h2v6Zm-9-4H8V3h2v3Zm5 0h-2V3h2v3Zm-2-3h-3V1h3v2Z",
+    "href": "/services/website-care/"
   }
 ]

@@ -12,7 +12,8 @@
         "Clear timeline with review points along the way",
         "You own everything at the end",
         "A good fit if you know roughly what you need"
-      ]
+      ],
+      "href": "/pricing/"
     },
     {
       "name": "Ongoing design + development",
@@ -23,7 +24,8 @@
         "Updates, new pages, and improvements without quoting each one separately",
         "I build up knowledge of your business, so turnaround gets faster over time",
         "A good fit if your website is never really finished"
-      ]
+      ],
+      "href": "/services/website-care/"
     },
     {
       "name": "Agency + studio support",
@@ -34,7 +36,8 @@
         "Figma-to-code, full-stack handoff, or overflow capacity",
         "Comfortable in your workflow, your tools, and your client deadlines",
         "A good fit if you need reliable hands without growing headcount"
-      ]
+      ],
+      "href": "/services/white-label/"
     }
   ]
 }
