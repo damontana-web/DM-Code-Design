@@ -1,0 +1,100 @@
+---
+title: "Two Brands Become One"
+summary: "A song the growth team wrote together, turned into an AI music video where every colleague's selfie becomes their own world. 20+ people, 105 generated clips, 5 cuts, one memento of the year."
+order: 0
+draft: false
+featured: true
+year: "2026"
+industry: "Healthcare (Healthscope)"
+services: ["Video"]
+role: "Concept, AI art direction + edit"
+platform: "Suno, Midjourney, Higgsfield (Kling 3.0, Nano Banana Pro), HyperFrames"
+timeline: "About 2½ weeks"
+cardImage: "@/images/work/hso-card.jpg"
+cardImageAlt: "Donna in a clear visor and orange hood in the desert, an AI-styled still from her selfie"
+heroImage: "@/images/work/hso-hero.jpg"
+heroImageAlt: "Showreel from Two Brands Become One, an AI music video starring the Healthscope growth team. Poster: Donna in a clear visor in the desert"
+heroVideo: "/work/hso/hso-showreel.mp4"
+problem: "The growth team wanted a fun way to remember the year: what we dealt with, what we worked on, and how it all felt. Every subgroup added lines to a song, and it slowly became a mix of everyone's year. Then came the question nobody had planned for: what do we actually do with all these lyrics?"
+processTitle: "How the final video came to be"
+process:
+  - title: "A song written by the whole team"
+    body: "Each subgroup had its own get-together, so that's where the writing happened. We picked a well-known track as the reference for the rhythm, and wrote the lyrics together as a team."
+  - title: "A copyright snag, so a new song"
+    body: "Releasing our words over the original song would have raised copyright problems, so that was out. I suggested Suno instead: it took our lyrics and that rhythm and built something original, with its own identity and the same spirit. From then on, everything was made with that in mind."
+  - title: "Everyone sends a selfie"
+    body: "The selfie idea came from the whole group. Everyone sent one, with a bit of guidance on how to take it. Each selfie became a styled still, and each still became a five-second clip. The hard part was keeping every face recognisable through both steps."
+    cols: 1
+    media:
+      - image: "@/images/work/hso-process-marty.jpg"
+        alt: "Marty: original selfie, styled still with projected gold light, and a frame from the animated clip"
+        caption: "Marty: selfie, styled still, clip."
+      - image: "@/images/work/hso-process-nikita.jpg"
+        alt: "Nikita: original selfie, styled still with gold eyeliner, and a frame from the animated clip"
+        caption: "Nikita: selfie, styled still, clip."
+      - image: "@/images/work/hso-process-donna.jpg"
+        alt: "Donna: original selfie, styled still in a desert visor, and a frame from the animated clip"
+        caption: "Donna: selfie, styled still, clip."
+  - title: "A different world for each person"
+    body: "This was the part I enjoyed the most. I ran an agent connected to Higgsfield and put real thought into each person: this one has this personality, so she belongs somewhere specific; that one is dealing with something right now, so maybe he belongs in a completely different world. Every setting had a reason behind it."
+    media:
+      - video: "/work/hso/hso-marty.mp4"
+        alt: "Marty looks up as gold projected light ripples across his face"
+        caption: "Marty, in projected light."
+      - video: "/work/hso/hso-nikita.mp4"
+        alt: "Nikita in gold eyeliner, eyes closed, then looking to camera"
+        caption: "Nikita, gold eyeliner."
+      - video: "/work/hso/hso-donna.mp4"
+        alt: "Donna opens her eyes inside a clear visor in the desert"
+        caption: "Donna, in the desert."
+      - video: "/work/hso/hso-ally.mp4"
+        alt: "Ally laughs in pink feathers against a bright sky"
+        caption: "Ally, in the clouds."
+      - video: "/work/hso/hso-seyhan.mp4"
+        alt: "Seyhan adjusts her glasses under neon light"
+        caption: "Seyhan, in neon."
+      - video: "/work/hso/hso-robot.mp4"
+        alt: "The green robot mascot types on floating holographic screens in a bright atrium"
+        caption: "The robot stands in for the team's software and IT."
+  - title: "Directing the comedy beat"
+    body: "One line in the song is about new beginnings, so Everard gave birth to one. It was a theatrical scene in three shots: the strain, the golden glow, and a golden egg held high."
+    cols: 2
+    media:
+      - video: "/work/hso/hso-birth-scene.mp4"
+        alt: "Everard in blue scrubs on a birthing suite bed, dramatically straining while unseen hands cheer"
+        caption: "The strain."
+      - video: "/work/hso/hso-golden-egg.mp4"
+        alt: "Everard proudly holds up a glowing golden egg wrapped in a swaddle"
+        caption: "The golden egg."
+  - title: "Round two: retakes"
+    body: "Not every clip worked the first time. Faces drifted, expressions went too wide, and some looks were too much for a work video. Each fix was a new still and a new clip, logged so nothing was overwritten."
+    cols: 1
+    media:
+      - image: "@/images/work/hso-iteration-dean.jpg"
+        alt: "Dean striding in the wind: first take with blue face paint, and the retake without it"
+        caption: "Dean: first take (left) and retake (right)."
+      - image: "@/images/work/hso-iteration-robyn.jpg"
+        alt: "Robyn in green and orange light: first take, and the retake turned toward camera"
+        caption: "Robyn: retake turned toward camera."
+  - title: "The brief changed: more corporate"
+    body: "After the first cuts, the feedback was to make it feel more corporate. The credits roll, the names grid and a post-credit gag came out. Solo shots went in for the people who had little screen time, and the fantasy finale became the team in their own building."
+    cols: 1
+    media:
+      - image: "@/images/work/hso-iteration-group.jpg"
+        alt: "Left: the team in fantasy costumes in a glowing atrium. Right: the same team in everyday clothes at the concierge desk"
+        caption: "The fantasy finale (left) and the version that shipped (right)."
+  - title: "Merging the worlds"
+    body: "For the edit I used HyperFrames through Claude. The lyrics run along the bottom for a corporate look, split screens put the dancers next to the group shots, and the last step merged all those different worlds into one, so the video ends where the team actually works."
+build: "The final cut runs 3:09. It was the fifth version, after about a hundred clips and two and a half weeks of rounds: a song the team wrote, sung back to them with their own faces."
+youtubeId: "QxvMZ7OZhvY"
+youtubeTitle: "Two Brands Become One | Healthscope Growth Team 2026"
+outcomes:
+  - value: "20+"
+    label: "colleagues, one selfie each"
+  - value: "105"
+    label: "AI clips generated"
+  - value: "5"
+    label: "cuts to the final video"
+---
+
+It was an internal exercise in teamwork, with a little help from technology, and it was fun to make. For everyone on the growth team, I hope it works as a memento: their own selfie, turned into a little video, and a reminder of how much we enjoyed working together.

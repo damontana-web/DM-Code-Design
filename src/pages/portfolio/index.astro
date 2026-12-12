@@ -13,7 +13,7 @@ import { getProjects } from "@/utils/projects";
 const projects = await getProjects();
 const featured = projects.find((p) => p.data.featured) ?? projects[0];
 const rest = projects.filter((p) => p !== featured);
-const filters = ["All", "Web design", "Branding", "Development"].filter(
+const filters = ["All", "Web design", "Branding", "Development", "Video"].filter(
   (f) => f === "All" || projects.some((p) => p.data.services.includes(f as any)),
 );
 
