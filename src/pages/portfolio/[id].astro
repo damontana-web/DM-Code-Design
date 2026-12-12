@@ -4,7 +4,7 @@ import MainLayout from "@/layouts/MainLayout.astro";
 import PrimaryCTA from "@components/ui/buttons/PrimaryCTA.astro";
 import SecondaryCTA from "@components/ui/buttons/SecondaryCTA.astro";
 import ProjectCard from "@components/ui/cards/ProjectCard.astro";
-import { Image } from "astro:assets";
+import { Image, getImage } from "astro:assets";
 import { render } from "astro:content";
 import { SITE } from "@data/constants";
 import { getProjects, projectSlug, type Project } from "@/utils/projects";
@@ -28,6 +28,9 @@ interface Props {
 const { project, next } = Astro.props;
 const d = project.data;
 const { Content } = await render(project);
+const heroPoster = d.heroVideo
+  ? (await getImage({ src: d.heroImage, width: 1600, format: "jpg" })).src
+  : undefined;
 const hasReflection = Boolean(project.body?.trim());
 const pageTitle = `${d.title} | Work | ${SITE.title}`;
 
@@ -58,6 +61,17 @@ const h2 = "text-balance text-2xl text-gray-700 md:text-4xl md:leading-tight";
     </header>
 
     <div class="mt-10 overflow-hidden rounded-2xl bg-[#EFEFEF]">
+      {d.heroVideo ? (
+        <video
+          src={d.heroVideo}
+          poster={heroPoster}
+          controls
+          playsinline
+          preload="metadata"
+          class="h-auto w-full"
+          aria-label={d.heroImageAlt}
+        />
+      ) : (
       <Image
         src={d.heroImage}
         alt={d.heroImageAlt}
@@ -67,6 +81,7 @@ const h2 = "text-balance text-2xl text-gray-700 md:text-4xl md:leading-tight";
         format="avif"
         loading="eager"
       />
+      )}
     </div>
 
     <!-- 2. Snapshot -->
@@ -103,6 +118,46 @@ const h2 = "text-balance text-2xl text-gray-700 md:text-4xl md:leading-tight";
                   <div>
                     <h3 class="text-xl text-gray-700">{step.title}</h3>
                     <p class="mt-1 text-pretty text-neutral-600">{step.body}</p>
+                    {step.media.length > 0 && (
+                      <div
+                        class:list={[
+                          "mt-5 grid gap-3",
+                          (step.cols ?? Math.min(step.media.length, 3)) === 2 && "sm:grid-cols-2",
+                          (step.cols ?? Math.min(step.media.length, 3)) === 3 && "grid-cols-2 sm:grid-cols-3",
+                        ]}
+                      >
+                        {step.media.map((m) => (
+                          <figure>
+                            <div class="overflow-hidden rounded-xl bg-[#EFEFEF] ring-1 ring-neutral-200">
+                              {m.video ? (
+                                <video
+                                  src={m.video}
+                                  autoplay
+                                  muted
+                                  loop
+                                  playsinline
+                                  preload="metadata"
+                                  class="h-auto w-full"
+                                  aria-label={m.alt}
+                                />
+                              ) : m.image ? (
+                                <Image
+                                  src={m.image}
+                                  alt={m.alt}
+                                  widths={[400, 800, 1200]}
+                                  sizes="(min-width: 768px) 700px, 100vw"
+                                  class="h-auto w-full"
+                                  format="avif"
+                                />
+                              ) : null}
+                            </div>
+                            {m.caption && (
+                              <figcaption class="mt-2 text-sm text-neutral-500">{m.caption}</figcaption>
+                            )}
+                          </figure>
+                        ))}
+                      </div>
+                    )}
                   </div>
                 </li>
               ))}
@@ -152,6 +207,25 @@ const h2 = "text-balance text-2xl text-gray-700 md:text-4xl md:leading-tight";
               )}
             </figure>
           ))}
+        </section>
+      )
+    }
+
+    <!-- Full video -->
+    {
+      d.youtubeId && (
+        <section class="mx-auto mt-16 max-w-5xl md:mt-24">
+          <p class={label}>The full video</p>
+          <div class="aspect-video overflow-hidden rounded-2xl bg-black">
+            <iframe
+              src={`https://www.youtube-nocookie.com/embed/${d.youtubeId}`}
+              title={d.youtubeTitle ?? d.title}
+              loading="lazy"
+              allow="encrypted-media; picture-in-picture; fullscreen"
+              allowfullscreen
+              class="h-full w-full"
+            />
+          </div>
         </section>
       )
     }
