@@ -67,4 +67,7 @@ Rewritten 14 Dec 2026 in the voice of the "Two Brands Become One" case study: fi
 - Each service page has its hub image as the hero: services-design, -platform, -branding, -support, -white-label.
 - Case study mockups under "A recent example": GWW (web design), Specialist Search (development), Bariatric Hub (care). Branding and white-label have none.
 - /pricing/: home-conversation.
-- Open: services-white-label shows an invented "Hotel Chadstone" identity; services-branding shows real ACHA graduate nurses; services-platform shows CMS logos beyond the live platform wording.
+- White-label (page and hub): services-white-label-chadstone, a composite of real Hotel Chadstone pages (14 Dec). The old AI stationery file stays in the repo, unused.
+- Branding: services-branding-hospital-assist, built from D's Figma SVG exports. The hub still uses services-branding (ACHA nurses) until D decides.
+- Hospital Assist case study added at /portfolio/hospital-assist/.
+- Open: services-platform shows CMS logos beyond the live platform wording.
