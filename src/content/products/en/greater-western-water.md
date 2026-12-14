@@ -3,7 +3,7 @@ title: "Greater Western Water"
 summary: "A merger, a rebrand and a website that had to show the new organisation: clean, modern, easy to navigate, and built around people who arrive with a problem."
 order: 1
 draft: false
-featured: true
+featured: false
 industry: "Utilities"
 services: ["Web design", "Development"]
 role: "Team: website design"

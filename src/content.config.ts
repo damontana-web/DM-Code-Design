@@ -6,7 +6,7 @@ import { glob } from "astro/loaders";
 
 // Portfolio projects ("products" is the ScrewFast collection name; rename later).
 // Files starting with "_" are ignored by the loader (old template entries are kept that way).
-const service = z.enum(["Web design", "Branding", "Development"]);
+const service = z.enum(["Web design", "Branding", "Development", "Video"]);
 
 const productsCollection = defineCollection({
   loader: glob({
@@ -31,12 +31,32 @@ const productsCollection = defineCollection({
       cardImageAlt: z.string(),
       heroImage: image(),
       heroImageAlt: z.string(),
+      heroVideo: z.string().optional(), // file in /public, e.g. "/work/hso/hso-showreel.mp4"; heroImage becomes its poster
       problem: z.string(),
       processTitle: z.string().default("How it came together"),
       process: z
-        .array(z.object({ title: z.string(), body: z.string() }))
+        .array(
+          z.object({
+            title: z.string(),
+            body: z.string(),
+            // Optional media shown under the step: an image, or a muted looping video from /public
+            media: z
+              .array(
+                z.object({
+                  image: image().optional(),
+                  video: z.string().optional(),
+                  alt: z.string(),
+                  caption: z.string().optional(),
+                }),
+              )
+              .default([]),
+            cols: z.number().min(1).max(3).optional(), // media columns; defaults to the media count, max 3
+          }),
+        )
         .default([]),
       build: z.string().optional(),
+      youtubeId: z.string().optional(), // full video, embedded after the gallery
+      youtubeTitle: z.string().optional(),
       gallery: z
         .array(
           z.object({
