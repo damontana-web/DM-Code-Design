@@ -4,7 +4,7 @@ summary: "Moving a Victorian Government department from an ageing Drupal site to
 order: 3
 draft: false
 industry: "Victorian Government"
-services: ["Web design"]
+services: ["Web design", "Development"]
 role: "Team: design + content migration"
 platform: "Squiz (headless), migrated from Drupal"
 liveUrl: "https://djsir.vic.gov.au/"

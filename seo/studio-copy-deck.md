@@ -30,38 +30,35 @@ Keyword check (part 3 O1) was not run. Titles were accepted as written.
 
 ## Pages
 
-Copy on the pages is quoted from the live site, or taken from the 10 Dec prompt (timelines, "rates on request", the rebrand TODO). Source marks below are for this file only.
+Rewritten 14 Dec 2026 in the voice of the "Two Brands Become One" case study: first person, short plain sentences, no em dashes, each idea once per page. Facts come only from the live site (home, About, How I Work, FAQ) and the case studies. Nothing new was invented. Each page has one "A recent example" paragraph built from a case study.
 
 ### Web design
-- Promise: services page, Design section.
-- Facts: About hero, home meta description, home hero.
-- Included: services Design section, home "Design + Build".
-- Related work: Greater Western Water, Bariatric Hub. Summaries are the live case-study summaries.
-- Process: home How I Work, three steps (the live page has three, not four).
-- Price: home FAQ. Timeline from the 10 Dec prompt.
-- FAQ answered: "Will I see the design before you build it?" Dropped: revision rounds, existing brand, mobile. No live sentence answers those.
+- Promise: live services line ("Every project starts in Figma…").
+- Example: Greater Western Water (merger, 90s look, homepage jobs, "If the numbers on a bill are right…").
+- FAQ: design approval; what you need to start (home FAQ).
 
 ### Development
-- Promise: services page, Platform section.
-- Related work: Specialist Search, DJSIR, Bariatric Hub. DJSIR's own Services field says "Web design" only. It is listed here because part 1 maps it as a migration. Flagged for D.
-- FAQ answered: platform choice, ownership of hosting/domains/email. Dropped: editing content as a separate question (the platform sentence is the only line), rankings after a move.
+- Promise: new plain line about building the approved design on the right platform.
+- Example: Specialist Search (42 hospitals, 40-plus sites edited by hand).
+- DJSIR: Services field now "Web design" + "Development" (D, 14 Dec). Stays on this page.
+- FAQ: WordPress or lightweight; who owns hosting; not technical (home FAQ).
 
 ### Branding
-- No live case study mapped.
-- Body: `TODO (D):` for the December 2026 rebrand. Source file named, not copied.
-- FAQ answered: brand guidelines, by quoting the services branding sentence. Dropped: logo only.
+- Example: Healthscope orthopaedics campaign (own look, microsite + email + social, organised by body part).
+- Related work: Healthscope Orthopaedics.
+- Rebrand section stays `TODO (D):`. "Two Brands Become One" is a Healthscope video, not the December 2026 rebrand, so it is not used here. The build guard stays on until D writes this.
 
 ### Care
-- No case study. Section left out.
-- FAQ answered from the home FAQ and the home "How we can work together" retainer lines.
+- Promise: home FAQ line, kept "even if the answer is the cheap option".
+- Example: The Bariatric Hub (Concrete CMS, workarounds, ranked first).
+- FAQ: someone else's site; monthly plan; lock-in.
 
 ### White-label
 - DJSIR and Greater Western Water are not featured.
-- "Rates on request" is the part 1 answer for how agencies are charged.
-- Dropped: "Will my clients know you exist?" No live sentence.
+- "How I fit in": About (Young & Rubicam, agency years, external designer and developer).
+- Agencies: "A fixed quote per project, the same as everyone else. Rates on request." No block of hours: the site says no hourly billing.
 
 ### Pricing
-- No dollar amounts. No GST line.
-- What moves the price: the five items named in part 1 W5.
-- Timelines: 10 Dec prompt.
-- After launch: home FAQ. Support-week figures from the draft list were not confirmed, so they are not shown.
+- No dollar amounts. No GST line. Kept "If your budget's tight, say so".
+- Em dashes removed from the pricing page and the shared service template (How I work, CTA).
+- Timelines unchanged from Grok's version: small 3–4 weeks, larger 6–8, e-commerce 10–14, logo 2, brand identity 3–4. Not yet confirmed by D.

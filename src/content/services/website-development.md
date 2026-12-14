@@ -2,16 +2,15 @@
 title: "WordPress and Website Development Melbourne | DaMontana"
 description: "WordPress if you want to manage content yourself, or a modern lightweight setup for speed and low maintenance. Melbourne."
 h1: "Website development on the right platform for you"
-promise: "WordPress if you want to manage content yourself, or a modern lightweight setup for speed and low maintenance."
+promise: "I build the site you approved in Figma, on the platform that suits how you'll actually use it."
 facts:
-  - "I'm David Montana, a designer and developer in Melbourne."
-  - "Melbourne web designer and developer for small businesses. Design + code by one person, start to finish — no handovers, no agencies."
+  - "Design + code by one person, start to finish. No handovers, no agencies."
   - "For the past 15 years I've built websites for government agencies, healthcare providers, and local businesses across Australia."
+  - "I'm David Montana, a designer and developer in Melbourne."
 included:
-  - "WordPress if you want to manage content yourself, or a modern lightweight setup for speed and low maintenance."
-  - "Then I build it on WordPress or a modern lightweight setup, whichever suits how you'll actually use it."
-  - "Everything on this site comes from those years of experience. I design in Figma so you can review before it's built, I write code that travels well, and I explain everything in plain English."
-  - "Hosting, domains, email — I can set all of it up, and everything stays in your name."
+  - "The build, from the approved design to a live site."
+  - "Code that travels well."
+  - "Everything explained in plain English along the way."
 caseStudies:
   - specialist-search
   - djsir
@@ -19,9 +18,11 @@ caseStudies:
 timeline: "A small site is typically 3–4 weeks. A larger site is typically 6–8 weeks. An e-commerce site is typically 10–14 weeks."
 faqs:
   - q: "WordPress or a lightweight site: which do I need?"
-    a: "WordPress if you want to manage content yourself, or a modern lightweight setup for speed and low maintenance."
+    a: "WordPress if you want to manage the content yourself. A modern lightweight setup if speed and low maintenance matter more. Tell me how you'll use the site and I'll tell you which one I'd pick."
   - q: "Who owns the site and hosting?"
-    a: "Hosting, domains, email — I can set all of it up, and everything stays in your name."
+    a: "You do. I can set up hosting, domains and email, and everything stays in your name."
+  - q: "I'm not technical. Is that a problem?"
+    a: "Not even slightly. Most of my clients aren't. You explain your business, and I handle the web side."
 related:
   - web-design
   - website-care
@@ -29,3 +30,7 @@ related:
 phase: 1
 draft: false
 ---
+
+## A recent example
+
+Specialist Search started with 42 hospitals, each with its own specialists under a Doctors tab. Every new doctor, departure, or change of location, phone or website meant editing 40-plus sites by hand. One doctor might work at three nearby hospitals. It was quite messy. Now there's one directory: a doctor's details change once, and patients can find a doctor near them.
