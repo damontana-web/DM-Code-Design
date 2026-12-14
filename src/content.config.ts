@@ -1,11 +1,10 @@
 // https://docs.astro.build/en/guides/content-collections/#defining-collections
 
 import { z, defineCollection } from "astro:content";
-import { docsSchema } from "@astrojs/starlight/schema";
 import { glob } from "astro/loaders";
 
 // Portfolio projects ("products" is the ScrewFast collection name; rename later).
-// Files starting with "_" are ignored by the loader (old template entries are kept that way).
+// Files starting with "_" are ignored by the loader.
 const service = z.enum(["Web design", "Branding", "Development", "Video"]);
 
 const productsCollection = defineCollection({
@@ -99,23 +98,7 @@ const blogCollection = defineCollection({
     }),
 });
 
-const insightsCollection = defineCollection({
-  loader: glob({
-    pattern: "**/[^_]*.{md,mdx}",
-    base: "./src/content/insights",
-  }),
-  schema: ({ image }) =>
-    z.object({
-      title: z.string(),
-      description: z.string(),
-      cardImage: image(),
-      cardImageAlt: z.string(),
-    }),
-});
-
 export const collections = {
-  docs: defineCollection({ schema: docsSchema() }),
   products: productsCollection,
   blog: blogCollection,
-  insights: insightsCollection,
 };
