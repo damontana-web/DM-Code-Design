@@ -2,6 +2,7 @@
 import MainLayout from "@/layouts/MainLayout.astro";
 import PrimaryCTA from "@components/ui/buttons/PrimaryCTA.astro";
 import { getCollection, render } from "astro:content";
+import { Image } from "astro:assets";
 import { SITE } from "@data/constants";
 import { getProjects, projectSlug } from "@/utils/projects";
 
@@ -91,6 +92,20 @@ const structuredData = {
       </div>
     </header>
 
+    {
+      d.heroImage && (
+        <Image
+          src={d.heroImage}
+          alt={d.heroImageAlt ?? ""}
+          widths={[800, 1200, 1600, 2376]}
+          sizes="(min-width: 1024px) 960px, 100vw"
+          class="mt-10 h-auto w-full max-w-5xl rounded-xl"
+          format="avif"
+          loading="eager"
+        />
+      )
+    }
+
     <section class="mt-14 max-w-3xl">
       <h2 class={h2}>Plain facts</h2>
       <ul class="mt-4 list-disc space-y-2 pl-5 text-neutral-700">
@@ -127,6 +142,16 @@ const structuredData = {
       service.body?.trim() && (
         <section class="service-extra mt-14 max-w-3xl text-neutral-700">
           <Content />
+          {d.exampleImage && (
+            <Image
+              src={d.exampleImage}
+              alt={d.exampleImageAlt ?? ""}
+              widths={[600, 900, 1200]}
+              sizes="(min-width: 768px) 768px, 100vw"
+              class="mt-6 h-auto w-full rounded-xl"
+              format="avif"
+            />
+          )}
         </section>
       )
     }

@@ -44,9 +44,9 @@ Rewritten 14 Dec 2026 in the voice of the "Two Brands Become One" case study: fi
 - FAQ: WordPress or lightweight; who owns hosting; not technical (home FAQ).
 
 ### Branding
-- Example: Healthscope orthopaedics campaign (own look, microsite + email + social, organised by body part).
+- Example: Hospital Assist (Behance, with the Healthscope Creative Team), linked to Behance until a local case study exists. Quote kept exact: "The simplest version was the right one. It just took a lot of rounds to get there."
 - Related work: Healthscope Orthopaedics.
-- Rebrand section stays `TODO (D):`. "Two Brands Become One" is a Healthscope video, not the December 2026 rebrand, so it is not used here. The build guard stays on until D writes this.
+- The December 2026 rebrand section was dropped (D, 14 Dec). The build guard now passes.
 
 ### Care
 - Promise: home FAQ line, kept "even if the answer is the cheap option".
@@ -62,3 +62,9 @@ Rewritten 14 Dec 2026 in the voice of the "Two Brands Become One" case study: fi
 - No dollar amounts. No GST line. Kept "If your budget's tight, say so".
 - Em dashes removed from the pricing page and the shared service template (How I work, CTA).
 - Timelines unchanged from Grok's version: small 3–4 weeks, larger 6–8, e-commerce 10–14, logo 2, brand identity 3–4. Not yet confirmed by D.
+
+## Images (14 Dec)
+- Each service page has its hub image as the hero: services-design, -platform, -branding, -support, -white-label.
+- Case study mockups under "A recent example": GWW (web design), Specialist Search (development), Bariatric Hub (care). Branding and white-label have none.
+- /pricing/: home-conversation.
+- Open: services-white-label shows an invented "Hotel Chadstone" identity; services-branding shows real ACHA graduate nurses; services-platform shows CMS logos beyond the live platform wording.

@@ -2,6 +2,10 @@
 title: "Web Designer Melbourne, Figma-First Design | DaMontana"
 description: "Every project starts in Figma. You will see full designs before a single line of code is written. Melbourne web designer for small businesses."
 h1: "Website design in Melbourne, approved before it's built"
+heroImage: "@/images/services-design.jpg"
+heroImageAlt: "An iMac on a light desk showing a clean wireframe of a website homepage"
+exampleImage: "@/images/work/gww-card.png"
+exampleImageAlt: "Greater Western Water website on desktop, laptop and phone, with the homepage leading with paying a bill and reporting a fault"
 promise: "Every project starts in Figma. You see full designs before a single line of code is written."
 facts:
   - "Melbourne web designer and developer for small businesses."

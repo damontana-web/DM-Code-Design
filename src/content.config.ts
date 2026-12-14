@@ -118,10 +118,14 @@ const servicesCollection = defineCollection({
     pattern: "**/*.{md,mdx}",
     base: "./src/content/services",
   }),
-  schema: z.object({
+  schema: ({ image }) => z.object({
     title: z.string(),
     description: z.string(),
     h1: z.string(),
+    heroImage: image().optional(),
+    heroImageAlt: z.string().optional(),
+    exampleImage: image().optional(),
+    exampleImageAlt: z.string().optional(),
     promise: z.string(),
     facts: z.array(z.string()),
     included: z.array(z.string()),

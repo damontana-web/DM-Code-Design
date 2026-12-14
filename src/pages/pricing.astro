@@ -2,6 +2,8 @@
 import MainLayout from "@/layouts/MainLayout.astro";
 import PrimaryCTA from "@components/ui/buttons/PrimaryCTA.astro";
 import { getCollection } from "astro:content";
+import { Image } from "astro:assets";
+import pricingImage from "@images/home-conversation.jpg";
 import { SITE } from "@data/constants";
 
 const pageTitle = "Website Pricing Melbourne: What a Site Costs | DaMontana";
@@ -46,6 +48,16 @@ const h2 = "text-balance text-2xl text-gray-700 md:text-4xl md:leading-tight";
     <header class="mt-8 max-w-3xl">
       <h1 class="text-balance text-3xl tracking-tight text-gray-700 md:text-5xl md:leading-tight">{h1}</h1>
     </header>
+
+    <Image
+      src={pricingImage}
+      alt="An open notebook with hand-drawn website sketches, next to a phone and a coffee"
+      widths={[600, 900, 1200]}
+      sizes="(min-width: 768px) 480px, 100vw"
+      class="mt-10 h-auto w-full max-w-md rounded-xl"
+      format="avif"
+      loading="eager"
+    />
 
     <section class="mt-10 max-w-3xl">
       <h2 class={h2}>How I price</h2>

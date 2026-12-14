@@ -2,6 +2,8 @@
 title: "White-Label Web Development for Agencies | DaMontana"
 description: "Design and development support for creative and digital agencies, from Figma-to-code work through to overflow production projects."
 h1: "White-label design and development for agencies"
+heroImage: "@/images/services-white-label.jpg"
+heroImageAlt: "A stationery set laid out on a light desk: business card, letterhead, envelope and presentation folder"
 promise: "Design and development support for creative and digital agencies, from Figma-to-code work through to overflow production projects."
 facts:
   - "White-label design and front-end development for creative and digital agencies."

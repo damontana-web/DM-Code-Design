@@ -2,6 +2,10 @@
 title: "WordPress and Website Development Melbourne | DaMontana"
 description: "WordPress if you want to manage content yourself, or a modern lightweight setup for speed and low maintenance. Melbourne."
 h1: "Website development on the right platform for you"
+heroImage: "@/images/services-platform.jpg"
+heroImageAlt: "A laptop showing code, beside the logos of the content management systems I have worked with"
+exampleImage: "@/images/work/specialist-search-card.png"
+exampleImageAlt: "Healthscope Specialist Search directory on desktop, tablet and phone, with a search for a specialist near you"
 promise: "I build the site you approved in Figma, on the platform that suits how you'll actually use it."
 facts:
   - "Design + code by one person, start to finish. No handovers, no agencies."

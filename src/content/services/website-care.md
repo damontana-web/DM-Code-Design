@@ -2,6 +2,10 @@
 title: "Website Maintenance and Support Melbourne | DaMontana"
 description: "Updates, improvements, fixes, and ongoing assistance after launch. I don't vanish. Monthly retainer, no lock-in."
 h1: "Website care, fixes and support after launch"
+heroImage: "@/images/services-support.jpg"
+heroImageAlt: "A code editor and a website preview side by side, mid-update"
+exampleImage: "@/images/work/bariatric-surgery-card.png"
+exampleImageAlt: "The Bariatric Hub on desktop and phone: one surgeon-verified hub in place of 25 hospital pages"
 promise: "Not everything needs a rebuild. Sometimes a site just needs a tidy-up and a speed boost. I'll take a look and tell you honestly which one you need, even if the answer is the cheap option."
 facts:
   - "For the past 15 years I've built websites for government agencies, healthcare providers, and local businesses across Australia."

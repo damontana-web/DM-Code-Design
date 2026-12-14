@@ -2,6 +2,8 @@
 title: "Branding and Logo Design Melbourne | DaMontana"
 description: "Your website is just one piece of the puzzle. Design systems, colour palettes, typography and brand guidelines that work across every touchpoint."
 h1: "Branding that carries across everything"
+heroImage: "@/images/services-branding.jpg"
+heroImageAlt: "A set of graduate nurse recruitment ads in three hospital brand colours, each with the Balance Means More line"
 promise: "A logo, a colour palette, and a look that works everywhere: your website, your socials, your signage, and your ad banners."
 facts:
   - "I studied Graphic Design, specialising in illustration and digital marketing."
@@ -27,8 +29,6 @@ draft: false
 
 ## A recent example
 
-For the Healthscope orthopaedics campaign, we wanted the work to look different, but our CMS made every page look much the same. So the campaign got its own look: a mobile-first microsite, plus email and social ads, organised by body part. The campaign content wasn't going to change while it ran, so there was no need to keep it in the CMS.
+Hospital Assist helps people find their nearest hospital and understand ED wait times. I made its logo with the Healthscope Creative Team: a calm, readable wordmark where "Hospital" and "Assist" share a single dot over their i's, because people looking for a hospital are often stressed. "The simplest version was the right one. It just took a lot of rounds to get there."
 
-## December 2026 rebrand
-
-TODO (D): case study copy for the December 2026 rebrand of Studio, Photo and Art. Source facts are in `rebrand-2026-12/Rebrand report.md`. Do not publish this page until this line is replaced.
+[See Hospital Assist on Behance](https://www.behance.net/gallery/258379405/Hospital-Assist)
