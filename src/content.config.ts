@@ -98,7 +98,36 @@ const blogCollection = defineCollection({
     }),
 });
 
+const servicesCollection = defineCollection({
+  loader: glob({
+    pattern: "**/*.{md,mdx}",
+    base: "./src/content/services",
+  }),
+  schema: ({ image }) => z.object({
+    title: z.string(),
+    description: z.string(),
+    h1: z.string(),
+    heroImage: image().optional(),
+    heroImageAlt: z.string().optional(),
+    exampleImage: image().optional(),
+    exampleImageAlt: z.string().optional(),
+    promise: z.string(),
+    facts: z.array(z.string()),
+    included: z.array(z.string()),
+    caseStudies: z.array(z.string()).default([]),
+    priceFrom: z.string().optional(),
+    timeline: z.string().optional(),
+    faqs: z
+      .array(z.object({ q: z.string(), a: z.string() }))
+      .default([]),
+    related: z.array(z.string()).default([]),
+    phase: z.number().default(1),
+    draft: z.boolean().default(false),
+  }),
+});
+
 export const collections = {
   products: productsCollection,
   blog: blogCollection,
+  services: servicesCollection,
 };

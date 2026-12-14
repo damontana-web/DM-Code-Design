@@ -1,10 +1,12 @@
 ---
 // Get heading and content from Astro props
-const { heading, content } = Astro.props;
+const { heading, content, href, links = [] } = Astro.props;
 // Define TypeScript interface for props
 interface Props {
   heading?: string;
   content?: string;
+  href?: string;
+  links?: { label: string; href: string }[];
 }
 // Define classes for heading and content
 const headingClasses =
@@ -18,8 +20,23 @@ const contentClasses =
   <!-- Heading of the section, icon slotted in on the left -->
   <h3 class={headingClasses}>
     <slot />
-    {heading}
+    {href ? (
+      <a class="underline underline-offset-2" href={href}>{heading}</a>
+    ) : (
+      heading
+    )}
   </h3>
   <!-- Content text of the section -->
   <p class={contentClasses}>{content}</p>
+  {
+    links.length > 0 && (
+      <p class="mt-2">
+        {links.map((link) => (
+          <a class="mr-4 font-medium text-[#2A3A8F] underline underline-offset-2" href={link.href}>
+            {link.label}
+          </a>
+        ))}
+      </p>
+    )
+  }
 </div>

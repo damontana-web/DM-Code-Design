@@ -9,6 +9,8 @@ interface Feature {
   content: string;
   svg: string;
   icon: string | string[];
+  href?: string;
+  links?: { label: string; href: string }[];
 }
 
 interface Props {
@@ -71,7 +73,7 @@ const { title, subTitle, src, alt, features } = Astro.props;
         <!-- Injecting IconBlock components with different properties -->
         { features &&
           features.map((feature) => (
-            <IconBlock heading={feature.heading} content={feature.content}>
+            <IconBlock heading={feature.heading} content={feature.content} href={feature.href} links={feature.links}>
               <HeadingIcon d={feature.icon} size="2.25em" flexAlign />
             </IconBlock>
           ))
