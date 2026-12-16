@@ -1,9 +1,9 @@
 ---
 title: "WordPress and Website Development Melbourne | DaMontana"
-description: "WordPress if you want to manage content yourself, or a modern lightweight setup for speed and low maintenance. Melbourne."
+description: "WordPress, Drupal, Sitecore or Squiz if you want to manage content yourself, or a modern lightweight setup like Astro or Next.js for speed and low maintenance. Melbourne."
 h1: "Website development on the right platform for you"
 heroImage: "@/images/services-platform.jpg"
-heroImageAlt: "A laptop showing code, beside the logos of the content management systems I have worked with"
+heroImageAlt: "A laptop showing code, beside the logos of platforms I have worked with: Drupal, Concrete CMS, WordPress, Sitecore, Squiz, Sanity, Astro, Hugo and Next.js"
 exampleImage: "@/images/work/specialist-search-card.png"
 exampleImageAlt: "Healthscope Specialist Search directory on desktop, tablet and phone, with a search for a specialist near you"
 promise: "I build the site you approved in Figma, on the platform that suits how you'll actually use it."
@@ -34,6 +34,16 @@ related:
 phase: 1
 draft: false
 ---
+
+## Platforms I work with
+
+Over the years I've built and looked after sites on a lot of platforms:
+
+- **Content management systems:** WordPress, Drupal, Concrete CMS, Sitecore and Squiz.
+- **Headless CMS:** Sanity, where your content lives in one place and the site pulls it in.
+- **Modern lightweight setups:** Astro, Hugo and Next.js, for fast sites that need very little upkeep.
+
+You don't need to know the difference. Tell me how you'll use the site and I'll suggest the platform that fits.
 
 ## A recent example
 
