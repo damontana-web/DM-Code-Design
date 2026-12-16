@@ -1,6 +1,6 @@
 ---
 title: "WordPress and Website Development Melbourne | DaMontana"
-description: "WordPress if you want to manage content yourself, or a modern lightweight setup for speed and low maintenance. Melbourne."
+description: "WordPress, Drupal, Sitecore or Squiz if you want to manage content yourself, or a modern lightweight setup like Astro or Next.js for speed and low maintenance. Melbourne."
 h1: "Website development on the right platform for you"
 heroImage: "@/images/services-platform.jpg"
 heroImageAlt: "A laptop showing code, beside the logos of platforms I have worked with: Drupal, Concrete CMS, WordPress, Sitecore, Squiz, Sanity, Astro, Hugo and Next.js"

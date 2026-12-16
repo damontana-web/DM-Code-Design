@@ -40,6 +40,7 @@ Rewritten 14 Dec 2026 in the voice of the "Two Brands Become One" case study: fi
 ### Development
 - Promise: new plain line about building the approved design on the right platform.
 - Example: Specialist Search (42 hospitals, 40-plus sites edited by hand).
+- Platforms (16 Dec, D): new "Platforms I work with" section names the logos in the hero image: WordPress, Drupal, Concrete CMS, Sitecore, Squiz, Sanity, Astro, Hugo, Next.js. Same list in the hero alt text; meta and Service JSON-LD description name WordPress, Drupal, Sitecore, Squiz, Astro and Next.js.
 - DJSIR: Services field now "Web design" + "Development" (D, 14 Dec). Stays on this page.
 - FAQ: WordPress or lightweight; who owns hosting; not technical (home FAQ).
 
